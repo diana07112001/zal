@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Зал і болдеринг</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cfe6d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3d5448" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Зал"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<script>window.ZAL_APP=true</script>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* фісташка (стіна), пелюстка (тло), слива (текст), троянда (дія), персик / небо / масло / бузок (зачіпки) */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcf1f3,#251e27);--card:light-dark(#fff,#312834);--ink:light-dark(#46303f,#f6eaf0);--soft:light-dark(#735b69,#c9b6c3);--line:light-dark(#efdde3,#4b3f4f);--edge:light-dark(#a3818f,#9a8597);--tint:light-dark(#f8e9ed,#403443);
+--wall:light-dark(#cfe6d0,#3d5448);--on:light-dark(#46303f,#f6eaf0);--mat:light-dark(#f9dbe1,#5b4351);--chalk:light-dark(#fff,#d9ead9);
+--rose:light-dark(#f5bccb,#e8afc0);--butter:light-dark(#fcf0c4,#4d4433);--leaf:light-dark(#e3f2e5,#35473e);--ok:light-dark(#3a7257,#a5d8ba);--onok:light-dark(#fff,#2b2029);
+--hA:light-dark(#fbc9a8,#eab798);--hB:light-dark(#b9d8f3,#a6c5e0);--hC:light-dark(#f9e59b,#e6d28c);--hboulder:light-dark(#d6c5ef,#c3b2dd);--hmob:light-dark(#f7bdcc,#e5aabb);--plum:#46303f;--glass:#ffffff8c;--f-leg:light-dark(#cdbfe3,#a394c4);--f-far:light-dark(#b5a6ce,#7d6f9c);--f-top:light-dark(#fbe3e8,#d9b8c4);--f-skin:light-dark(#f7cdb2,#e8bfa3);--mus:light-dark(#c62f5c,#c22a58);--mus2:light-dark(#ffb27a,#ffb584);--f-gear:light-dark(#fbe08a,#e6d28c);--curve:light-dark(#b65a78,#eeb0c1);
+--h:"Montserrat","Nunito",ui-rounded,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;padding-bottom:180px}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.2;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(28px,7.6vw,40px);letter-spacing:-.01em}h2{font-size:21px}h3{font-size:19px}p{margin:0}
+.w{max-width:760px;margin:auto;padding:0 14px}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);padding:8px 12px}
+button{cursor:pointer;font-weight:700;border-color:transparent;background:var(--tint)}button:disabled{opacity:.55;cursor:default}button:not(:disabled):active{transform:scale(.96)}button{transition:transform .14s ease-out}
+:focus-visible{outline:3px solid light-dark(#7d3558,#f9e59b);outline-offset:2px}
+.go{background:var(--rose);color:var(--plum);font-size:18px;font-weight:800;width:100%;min-height:58px;border-radius:20px}
+.quiet{background:transparent;color:var(--soft);padding-inline:8px}
+.s{color:var(--soft);font-size:14px}.stack{display:grid;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1 1 130px}
+.box{background:var(--card);border-radius:22px;padding:4px 16px}
+main>.row>button{background:var(--card);border-color:var(--edge)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* застосунок на телефоні */
+html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}button,label{touch-action:manipulation}
+header{padding-top:calc(22px + env(safe-area-inset-top,0px))!important}
+.inst{max-width:560px;margin:16px auto 0;padding:16px 20px;background:var(--butter);border-radius:20px}.inst ol{margin:8px 0;padding-left:22px}.inst p{margin:0}@media(max-width:600px){.inst{margin-inline:14px}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--wall);color:var(--on);padding:22px 0 0}
+header p{margin-top:4px;font-weight:600}
+#wall{display:block;width:100%;max-width:760px;margin:auto}
+#wall text{font-family:var(--h);font-weight:700;text-anchor:middle}
+main{padding-top:22px!important}
+</style>
+<header><div class="w"><h1 id="title">Мій тиждень</h1><p id="sub"></p></div><svg id="wall" viewBox="0 0 700 350" role="img" aria-label="Тренування цього тижня"></svg></header>
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:104px;font-size:15px;line-height:1.2;padding:8px 4px;background:transparent;border:2px solid transparent;border-radius:22px;font-weight:600}
+.seg b{position:relative;display:grid;place-items:center;width:60px;height:56px;font:700 22px var(--h);color:var(--plum)}.seg b svg{position:absolute;inset:0;width:100%;height:100%}.seg b span{position:relative}
+.seg [aria-pressed=true]{background:var(--card);border-color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding-block:0}.list:not(.box){padding-inline:0}.list.box{padding-block:4px}.list>li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.list>li:last-child{border:0}.list>li>span:last-child{white-space:nowrap;font-weight:800}
+.note{background:var(--butter);border-radius:22px;padding:16px;display:grid;gap:10px}
+.note button{background:var(--card);border-color:var(--edge)}.note .go{background:var(--rose);border-color:transparent}
+.ex{background:var(--card);border-radius:26px;padding:18px 12px 6px;display:grid;gap:10px;scroll-margin-top:10px}
+.ex>h3,.ex>p,.ex>.goal{margin-inline:4px}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-inline:4px}
+.badge{display:flex;gap:4px;align-items:center;color:var(--ok);font-weight:800;font-size:14px;line-height:23px}
+.goal{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin-top:-6px}.goal b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;padding:8px 6px;text-align:start;background:transparent;border-radius:0;border-bottom:1px solid var(--line);font-weight:700;line-height:1.3}
+.all3{width:100%}.now{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:2;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline;width:100%;text-align:start;padding:10px 16px;background:var(--butter);border-radius:16px;box-shadow:0 4px 14px #0002}.now>span:last-child{grid-column:1/-1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ex,.line,#wbox{scroll-margin-top:84px}.alt{display:grid;gap:8px;margin:10px 0}.alt p{margin:0}.alt button{display:grid;justify-items:start;text-align:start;padding:8px 14px;line-height:1.3}.how5{margin:0;padding:0 0 10px 22px;display:grid;gap:8px}.ramp:empty{display:none}.ramp{background:var(--tint);border-radius:16px;padding:12px 14px;margin:10px 0}.ramp .chk{padding:2px 0;min-height:44px}.ramp p{margin:4px 0 0}#bkt{width:100%;font-size:16px;resize:vertical}.filebtn{display:grid;place-items:center;min-height:50px;border-radius:16px;background:var(--tint);font-weight:700;cursor:pointer}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}.filebtn:focus-within{outline:3px solid var(--ink);outline-offset:2px}.wt{flex:1;line-height:1.4}.wi{padding:0 0 10px;margin:0}.fq{margin:0 4px 6px}.jb{margin-inline:4px;justify-self:start}.jd .jour{margin-top:0;padding-top:0;border:0;padding-bottom:12px}.mon{margin-top:10px}.rec{border:0!important}body:has(#timer:not([hidden])) #toast{bottom:calc(var(--nav,74px) + 78px)}.chips button,.feel button{border-color:var(--edge)!important}.chips [aria-pressed=true],.feel [aria-pressed=true]{border-color:var(--ink)!important}.go{scroll-margin-bottom:calc(var(--nav,74px) + 14px)}.q{display:grid;gap:6px;margin-block:0}.q .feel{margin:0}.q .feel button{min-height:48px;background:var(--card)}.q .feel [aria-pressed=true]{background:var(--wall)}.jour{display:grid;gap:8px;margin:14px 4px;padding-top:14px;border-top:1px solid var(--line)}.jour p{margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:4px 14px;font-size:14px;font-weight:600;background:transparent;border-color:var(--line);text-align:start}.chips [aria-pressed=true]{background:var(--wall);color:var(--on);border-color:var(--ink);font-weight:800}.hintb{background:var(--butter);border-radius:14px;padding:10px 12px;font-size:14px}.mapb{padding-top:16px}.vm{grid-template-columns:repeat(3,minmax(0,1fr))}.dot.non{background:transparent;border-color:var(--edge)}.line::after{content:'';width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--soft);border-width:0 2.4px 2.4px 0;border-radius:1px;transform:rotate(45deg)}.line span:last-child{color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}.line i{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;color:var(--onok)}.line.ok i{background:var(--ok);border-color:var(--ok)}
+.next{background:var(--wall);color:var(--on);margin-inline:4px;min-height:52px}
+.top>div:first-child{flex:1 1 9em}.demo{flex:none;width:112px}.demo.big{width:auto}.scene{display:block;width:100%;padding:0;background:var(--wall);border-radius:18px;overflow:hidden}.scene svg{display:block;width:100%}.scene{position:relative;aspect-ratio:240/208}.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.scene svg{position:relative}.on3 #demo>*:not(#pins){display:none}.big .scene{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.demo:has(.on3) .only2{display:none}.views [data-a=yaw][aria-pressed=true]{background:var(--wall);color:var(--on);font-weight:800}.demo:not(:has(.on3)) .views button:not([data-a=shrink]),.demo:not(:has(.on3)) .v3{display:none}#tip3 button{margin-top:6px}.wh{display:block;line-height:1.45;margin-top:2px}.jump{display:flex;flex-wrap:wrap;gap:8px}.jump button{padding:4px 12px;font-size:14px}.how h4,[data-a=peek],[data-a=wpeek],.scene{scroll-margin-top:10px}
+.demo.hero{width:auto;margin:10px 4px}.hero .cap{margin-top:6px}.tag text{font:800 10px var(--b,Nunito),sans-serif;fill:#fff;text-anchor:middle}.tag rect{fill:#c0183a}.tag .lead{stroke:#c0183a;stroke-width:1.4;fill:none}.tag .pt{fill:#fff;stroke:#c0183a;stroke-width:1.6}.tag.two rect{fill:#ffd9a8}.tag.two text{fill:#4a2a10}.tag.two .lead,.tag.two .pt{stroke:#b8651b}.on3 #demo>#tags{display:inline!important}
+.views.v3{grid-template-columns:repeat(4,minmax(0,1fr))}.v3 [aria-pressed=true]{background:var(--wall);color:var(--on);font-weight:800;border-color:var(--ink)}.mrow{display:flex;gap:4px;align-items:center;padding:4px 0}.mrow .chk{min-width:44px}.mrow .pk{padding:8px 0;min-height:48px;line-height:1.4}.mfull{padding:4px 0 12px}
+.how{display:grid;gap:6px;padding-bottom:8px;line-height:1.5}.how h4{font:700 17px/1.3 var(--h);margin:14px 0 0}.how h4:first-child{margin-top:4px}.how ul,.how ol{padding-inline-start:20px;gap:7px;display:grid;margin:0}.how ul{list-style:disc}.how li::marker{color:var(--curve);font-weight:800}.how dl{margin:0;display:grid;gap:3px}.how dt{font-weight:700;margin-top:6px}.how dd{margin:0}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:8px;margin-top:8px}.views button{padding:4px 6px;font-size:14px;overflow-wrap:anywhere}#tip3{margin:6px 4px 0}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px 0;min-height:60px;line-height:1.3}.cap b{font-size:17px}.cap button{flex:none}.list>li.full{display:block;padding:4px 0 14px;border-bottom:1px solid var(--line)}.list>li.full>span{white-space:normal}
+.pk{padding:0;background:transparent;border:0;text-align:start;font-weight:400;flex:1;border-radius:6px;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px;text-decoration-thickness:1px}.list>li:has(.pk){padding:3px 0;align-items:center}
+#demo path{fill:none;stroke-linecap:round;stroke-linejoin:round}#demo .leg{stroke:var(--f-leg);stroke-width:18}#demo .shin{stroke-width:14}#demo .foot{stroke:var(--plum);stroke-width:9}#demo .torso{stroke:var(--f-top);stroke-width:25}#demo .trunk{fill:var(--f-top)}#demo .arm{stroke:var(--f-skin);stroke-width:11}#demo .arm.big{stroke-width:26}#demo .far{stroke:var(--f-far);stroke-width:10}#demo .far.leg{stroke-width:14}
+#demo .mus{fill:var(--mus);stroke:var(--mus);stroke-width:1.5}#demo .mus.two{fill:var(--mus2);stroke:var(--mus);stroke-width:1.6}
+#demo .head{fill:var(--f-skin);stroke:none}#demo .hair{fill:var(--plum);stroke:none}#demo .gear{fill:var(--f-gear);stroke:var(--plum);stroke-width:3.5}#demo .gear2{fill:var(--plum);stroke:none}#demo .soft{fill:var(--chalk);stroke:none}#demo .thin{stroke:var(--chalk);stroke-width:6}#demo .cable{stroke:var(--plum);stroke-width:2}#demo .floor{stroke:var(--chalk);stroke-width:4}
+#pins circle{fill:var(--plum)}#pins text{fill:#fff;font:700 13px Nunito,system-ui,sans-serif;text-anchor:middle}#demo .lead{stroke:var(--plum);stroke-width:1.6}
+.scene.wrong{background:light-dark(#fbdcd9,#6b3540)}.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}.two2 button{border-color:var(--line);background:transparent}.two2 [aria-pressed=true]{background:var(--wall);color:var(--on);border-color:var(--ink);font-weight:800}
+.two2 [data-v="1"][aria-pressed=true]{background:light-dark(#fbdcd9,#6b3540)}.cues{margin-bottom:10px}.cues li::marker{font-weight:800}.mz{display:flex;gap:10px;margin-top:6px}.dot{flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--mus);border:2px solid var(--mus)}.dot.two{background:var(--mus2)}
+ol{margin:0;list-style:decimal;padding-inline-start:22px;display:grid;gap:6px}a{color:inherit;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+label>input,label>select{display:block;width:100%;margin-top:4px}.rec input{flex:0 1 150px}input[type=date]{min-width:0;font-weight:600}
+#timer{flex-wrap:wrap}#timer b{flex:1 0 auto!important}.act,.top{flex-wrap:wrap}.act button,.line span,.next,.feel button,h3{overflow-wrap:anywhere}.line{grid-template-columns:28px minmax(0,1fr) minmax(0,auto) 16px!important}
+.sets{container-type:inline-size}nav button{overflow-wrap:anywhere}
+@container (max-width:15em){.set:not(.head){grid-template-columns:auto minmax(0,1fr) 56px}.set .step{grid-column:1/-1;grid-row:2;grid-template-columns:56px 1fr 56px}.set.x .step{grid-column:2;grid-row:1}.set.head{display:none}.set input{height:auto}}#wall [data-a]{cursor:pointer}
+.dust{position:fixed;z-index:6;width:7px;height:7px;border-radius:50%;pointer-events:none;background:var(--ok)}
+.sets{display:grid;gap:4px;margin-inline:-6px}
+.set{display:grid;grid-template-columns:16px minmax(60px,1fr) 134px 50px;gap:6px;align-items:center;padding:4px 6px;border-radius:18px}
+.set.x{grid-template-columns:16px minmax(0,1fr) 50px}
+.set>b{text-align:center;color:var(--soft);font-size:15px}
+.set input{text-align:center;padding:2px;width:100%;height:50px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.set input::placeholder{color:var(--soft);font-size:16px;font-weight:600;opacity:1}
+.step{display:grid;grid-template-columns:44px 46px 44px;background:var(--tint);border-radius:14px}.x .step{grid-template-columns:56px 1fr 56px}
+.step button{padding:0;display:grid;place-items:center;background:transparent}
+.tick{padding:0;height:50px;display:grid;place-items:center;border:1.5px solid var(--edge);background:var(--card);color:var(--edge)}.tick svg{width:22px;height:22px;stroke-width:2}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--onok)}.tick[aria-pressed=true] svg{width:28px;height:28px;stroke-width:3.4}
+.set.ok{background:var(--leaf)}.set.ok input,.set.ok .step{background:transparent;border-color:transparent}.set.ok>b{color:var(--ink)}
+.head{font-size:14px;color:var(--soft);text-align:center;padding-block:0}
+.act{display:flex;justify-content:space-between;margin-top:-4px}.act button{display:flex;gap:6px;align-items:center;font-size:15px}
+.feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-inline:4px}.feel button{padding:2px;border-color:var(--line);font-size:14px;font-weight:600;background:transparent;border-radius:12px}.feel [aria-pressed=true]{background:var(--wall);border-color:var(--ink);font-weight:800}
+.ex>.tip{font-weight:700;line-height:1.4}.err{color:light-dark(#a8243f,#ffb8c3);font-weight:700}.err:empty{display:none}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'';width:9px;height:9px;margin:-4px 5px 0;flex:none;border:solid var(--soft);border-width:0 2.4px 2.4px 0;border-radius:1px;transform:rotate(45deg);transition:transform .18s}details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.ex details{border-top:1px solid var(--line);margin-inline:4px}.ex summary{color:var(--soft);font-size:15px}.ex details[open]{padding-bottom:12px}
+.box details+details,.box details+.rec,.box .rec+details,.box .rec+.rec,.box .rec+.rec{border-top:1px solid var(--line)}.rec{display:flex;flex-wrap:wrap;padding-block:4px;align-items:center;gap:10px;min-height:52px}
+.chk{display:flex;gap:12px;align-items:center;padding:6px 0;min-height:48px;cursor:pointer}.chk input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:28px;height:28px;min-height:0;margin:0;padding:0;border-width:2px;border-radius:10px;flex:none;cursor:pointer}.chk input:checked{background:var(--ok);border-color:var(--ok)}.chk input:checked::after{content:'';width:7px;height:13px;margin-top:-3px;border:solid var(--onok);border-width:0 3px 3px 0;transform:rotate(45deg)}.chk span{flex:1}
+nav{position:fixed;z-index:3;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:760px;margin:auto}
+nav button{min-height:50px;min-width:0;font-size:clamp(12px,3.9vw,15px);padding:4px;background:transparent;font-weight:600;color:var(--soft);border-radius:18px}nav [aria-current=page]{background:var(--wall);color:var(--on);font-weight:800}
+#timer,#toast{position:fixed;z-index:4;left:10px;right:10px;max-width:740px;margin:auto;bottom:calc(var(--nav,74px) + 8px);border-radius:22px;padding:8px 10px 8px 18px;display:flex;gap:8px;align-items:center;overflow:hidden;background:var(--hboulder);color:var(--plum);box-shadow:0 8px 24px light-dark(#46303f38,#0006)}
+#timer[hidden],#toast[hidden]{display:none}#timer b{font:800 34px/1.2 Nunito,ui-rounded,system-ui,sans-serif;flex:1;font-variant-numeric:tabular-nums}#timer.end{background:var(--hC)}#timer>*{position:relative}#timer #bar{position:absolute;inset:0;background:var(--glass);transform-origin:0 50%;transition:transform .25s linear}
+#timer button{background:var(--glass);color:inherit}#toast{z-index:5;background:light-dark(#46303f,#f6eaf0);color:light-dark(#fff,#46303f);font-weight:600}#toast button{background:transparent;border-color:currentColor;color:inherit}#toast span{flex:1}
+textarea{width:100%;min-height:84px}select{width:100%;font-weight:600}
+.list.box>li>span:last-child{flex:none}
+#chart{width:100%;height:210px;display:block;background:var(--card);border-radius:22px}
+</style>
+<main class="w stack" id="app"><p>Завантажую…</p></main>
+<div id="timer" hidden><i id="bar"></i><b id="left" role="timer"></b><button data-a="plus">+30 с</button><button data-a="skip">Закрити</button></div>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Розділи"><div><button data-a="view" data-v="gym">Тренування</button><button data-a="view" data-v="mob">Мобільність</button><button data-a="view" data-v="log">Прогрес</button></div></nav>
+<script src="technique.js"></script>
+<script src="body3d.js"></script>
+<script>
+{
+// Типи: b штанга, d гантелі, c блок/тренажер, x власна вага
+const STEP={b:2.5,d:1,c:2.5,x:0},UNIT={b:'кг разом із грифом',d:'кг у кожній руці',c:'кг на блоці',x:''};
+// k ключ, n підходи, r межі повторів, t відпочинок (с), m важка вправа, v варіанти (лише дописувати в кінець)
+// винятки для окремих варіантів: одиниця ваги, підпис повторів, порада для першого разу
+const ONE={'squat:1':1,'calf:0':1,'row:1':1,'rot:1':1},unitOf=(k,v,ty)=>ONE[k+':'+v]?'кг, одна гантель':UNIT[ty];
+const PER={'hip:1':'на ногу','row:1':'на руку','abwheel:1':'на бік'},perOf=(e,v)=>PER[e.k+':'+v]||e.u||'';
+const TIP0={'hip:0':'Якщо гриф заважкий: обери місток на одній нозі.','squat:0':'Якщо гриф заважкий: обери гобле-присідання.','bench:0':'Якщо гриф заважкий: обери гантелі.','rdl:0':'Якщо гриф заважкий: обери гантелі.','ohp:1':'Якщо гриф заважкий: обери гантелі.'};
+const BEG1={'rot:0':'Почни з найлегшої плитки. Має бути дуже легко.','rot:1':'Почни з 1 кг. Має бути дуже легко.','wrist:0':'Почни з 1 кг у кожній руці. Має бути легко.','calf:0':'Почни з однієї гантелі 4–6 кг, друга рука на опорі. Додавай, доки маєш N в запасі.','row:1':'Почни з однієї гантелі 4–6 кг. Додавай, доки маєш N в запасі.','squat:1':'Почни з гантелі 6–8 кг. Додавай, доки маєш N в запасі.'};
+const WSEC={A1:30,C1:30};
+const DAYS={
+A:{name:'Присід',min:40,warm:['Коліно до стіни: 10 на ногу','Глибокий присід з утриманням: 30 с','Ротації грудного відділу: 6 на бік','Відведення лопаток у планці: 8'],wh:['Стань обличчям до стіни, стопа за долоню від неї. Торкнись коліном стіни, не відриваючи п’яти. Якщо легко, відсунь стопу далі. Коліно зігнуте, тож тягнеться переважно глибокий м’яз литки, камбалоподібний.','Сядь якомога нижче з п’ятами на підлозі. Долоні разом, ліктями м’яко розсувай коліна, спина довга. Важко втримати рівновагу: візьмися за стійку.','Стань на коліна й долоні. Одну руку поклади за голову, поверни лікоть до протилежної руки, потім угору до стелі.','Планка на прямих руках. Зведи лопатки, опустивши груди на 2–3 см, потім розведи, відштовхнувши підлогу. Важко: стань на коліна.'],ex:[
+{k:'squat',n:3,r:[4,6],t:150,m:1,v:[['Присідання зі штангою','b'],['Гобле-присідання','d'],['Жим ногами','c']],s:["Вистав упори трохи нижче найнижчої точки присіду.", "Гриф лежить на верху спини, стопи на ширині плечей, носки трохи назовні.", "Вдих, напруж живіт, сядь між стегнами до комфортної глибини.", "Штовхай підлогу всією стопою і видихни вгорі."],
+c:'Уся стопа на підлозі, коліна йдуть у напрямку носків. Штанга лише зі страхувальними упорами.'},
+{k:'bench',n:3,dv:1,r:[5,7],rv:{1:[6,10],2:[6,12],3:[6,10]},t:150,m:1,v:[['Жим штанги лежачи','b'],['Жим гантелей лежачи','d'],['Віджимання','x'],['Жим від грудей у тренажері','c']],s:["Вистав упори, ляж так, щоб очі були під грифом.", "Зведи лопатки, стопи на підлозі, хват трохи ширший за плечі.", "Опусти гриф до середини грудей, лікті не розводь широко в боки.", "Вижми вгору й видихни."],
+c:'Лопатки зведені, стопи на підлозі. Штангу жми з упорами або напарником, інакше бери гантелі.'},
+{k:'pull',n:3,r:[5,8],t:120,v:[['Тяга верхнього блока','c'],['Підтягування з підтримкою','x'],['Підтягування','x']],s:["Закріпи стегна під валиками, хват трохи ширший за плечі.", "Опусти плечі від вух, потім тягни гриф до верху грудей.", "Повільно випрями руки, не відхиляючись назад."],
+c:'Спочатку опусти плечі, потім веди лікті вниз. Не розгойдуйся.'},
+{k:'pallof',n:2,alt:1,r:[10,12],rv:{1:[8,12]},t:60,u:'на бік',v:[['Жим Паллофа (з тросом)','c'],['Бічна планка з підйомом таза','x']],s:["Стань боком до блока, трос на рівні грудей, руків'я двома руками біля грудей.", "Відійди, щоб трос натягнувся, коліна м'які.", "Випрями руки перед собою, 2 с не давай тросу розвернути корпус, поверни руки до грудей."],
+c:'Не дай тросу розвернути корпус. Видихай, коли випрямляєш руки.'},
+{k:'calf',off:1,n:2,r:[10,12],t:60,v:[['Підйоми на литки з гантеллю','d'],['Литки в тренажері','c'],['Литки без ваги','x']],s:["Стань носками на сходинку, п'яти звисають.", "Піднімись якомога вище, пауза 1 с.", "Повільно опусти п'яти нижче сходинки."],
+c:'Пауза 1 с угорі, повільно вниз. Чергуй із жимом Паллофа.'}]},
+B:{name:'Тяга',min:40,warm:['Нахили з палицею: 10','Випад із ротацією корпуса: 5 на бік','Підйоми рук біля стіни: 10'],wh:['Тримай палицю вздовж спини: вона торкається потилиці, лопаток і таза. Відводь таз назад, не втрачаючи жодної точки.','Зроби широкий крок уперед, обидві долоні на підлогу. Підніми руку з боку передньої ноги до стелі, поглядом за нею.','Притисни до стіни спину й поперек. Веди передпліччя вгору по стіні, доки поперек не відривається.'],ex:[
+{k:'rdl',n:3,r:[5,7],rv:{2:[8,12]},t:150,m:1,v:[['Румунська тяга зі штангою','b'],['Румунська тяга з гантелями','d'],['Згинання ніг у тренажері','c']],s:["Стань рівно, штанга біля стегон, коліна трохи зігнуті.", "Відводь таз назад, штанга ковзає близько до ніг, спина рівна.", "Зупинись, коли відчуєш натяг ззаду стегон, зазвичай нижче колін.", "Подай таз уперед і стань рівно."],
+c:'Таз іде назад, спина рівна, вага ковзає вздовж ніг. Опускай 2–3 секунди.'},
+{k:'ohp',n:3,r:[5,7],rv:{0:[6,10],2:[6,10]},t:150,m:1,v:[['Жим гантелей над головою','d'],['Жим штанги над головою','b'],['Жим плечей у тренажері','c']],s:["Сядь на лаву зі спинкою, гантелі біля плечей.", "Напруж живіт, поперек не вигинай.", "Вижми гантелі вгору, повільно опусти до рівня вух."],
+c:'Ребра вниз, сідниці напружені, поперек не прогинається.'},
+{k:'row',n:3,r:[6,8],t:105,v:[['Тяга горизонтального блока','c'],['Тяга гантелі в нахилі','d']],s:["Сядь, упрись стопами, спина рівна, руки випрямлені.", "Тягни руків'я до живота, лікті йдуть до кишень.", "Зведи лопатки на 1 с і повільно випрями руки."],
+c:'Лікті до кишень, корпус нерухомий.'},
+{k:'bss',n:2,r:[6,8],rv:{2:[8,12]},t:105,u:'на ногу',v:[['Болгарські випади','d'],['Болгарські випади без ваги','x'],['Жим ногами однією ногою','c']],s:["Поклади підйом задньої стопи на лаву, передня стопа на великий крок попереду.", "Опускайся вниз, доки переднє стегно майже паралельне підлозі.", "Тисни всією передньою стопою і встань. Спершу спробуй без ваги."],
+c:'Опускайся рівно вниз, тисни всією передньою стопою.'},
+{k:'crunch',off:1,n:2,r:[8,12],t:60,v:[['Зворотні скручування','x'],['Підйоми колін у висі','x'],['Підйоми прямих ніг у висі','x']],s:["Ляж на спину, коліна зігнуті над тазом, руки вздовж тіла.", "Підтягни коліна до грудей так, щоб таз відірвався від підлоги.", "Повільно опусти таз, не махай ногами."],
+c:'Підкручуй таз до ребер, опускай повільно.'}]},
+C:{name:'Місток',min:40,warm:['Місток без ваги: 12','Розтяжка згиначів стегна: 30 с на бік','Відведення лопаток у планці: 10'],wh:['Ляж, стопи біля таза. Підніми таз, стисни сідниці на 2 секунди, повільно вниз.','Стань на одне коліно. Підкрути таз і стисни сідницю задньої ноги, тоді трохи подай таз уперед.','Планка на прямих руках. Зведи лопатки, опустивши груди на 2–3 см, потім розведи, відштовхнувши підлогу. Лікті прямі.'],ex:[
+{k:'hip',n:3,r:[6,8],t:150,m:1,v:[['Сідничний місток зі штангою','b'],['Місток на одній нозі','x'],['Місток у тренажері','c']],s:["Сядь на підлогу, лопатки спираються на край лави, гриф із м'якою накладкою на згині стегон.", "Стопи на ширині таза, вгорі гомілки вертикальні.", "Підніми таз до прямої лінії від плечей до колін, стисни сідниці на 1 с.", "Повільно опусти."],
+c:'Лопатки на лаві, підборіддя трохи вниз. Угорі пауза 1 с, без прогину в попереку.'},
+{k:'bench',n:2,dv:1,r:[6,8],rv:{1:[8,12],2:[8,12],3:[8,12]},t:150,m:1,v:[['Жим штанги лежачи','b'],['Жим гантелей лежачи','d'],['Віджимання','x'],['Жим від грудей у тренажері','c']],s:["Вистав упори, ляж так, щоб очі були під грифом.", "Зведи лопатки, стопи на підлозі, хват трохи ширший за плечі.", "Опусти гриф до середини грудей, лікті не розводь широко в боки.", "Вижми вгору й видихни."],
+c:'Лопатки зведені, стопи на підлозі. Штангу жми з упорами або напарником, інакше бери гантелі.'},
+{k:'curl',n:2,r:[8,12],t:75,v:[['Згинання ніг у тренажері','c'],['Румунська тяга з гантелями','d']],s:["Вистав коліна навпроти осі тренажера.", "Згинай коліна, веди п'яти під сидіння, пауза 1 с.", "Повертай 3 секунди."],
+c:'Таз притиснутий, повертай повільно. Є лише тренажер лежачи: теж підходить.'},
+{k:'stepup',n:2,r:[6,8],rv:{3:[8,12]},t:105,u:'на ногу',v:[['Заходжування на блок','d'],['Заходжування без ваги','x'],['Болгарські випади','d'],['Жим ногами однією ногою','c']],s:["Вибери блок трохи нижче коліна, постав на нього всю стопу.", "Нахились трохи вперед і встань силою верхньої ноги.", "Опускайся 2–3 секунди. Спершу спробуй без ваги."],
+c:'Уся стопа на блоці, не відштовхуйся нижньою ногою. Вниз 2–3 секунди.'},
+{k:'abwheel',n:2,r:[6,10],t:75,v:[['Викочування з роликом','x'],['«Мертвий жук»','x']],s:["Стань на коліна, ролик під плечима, підкрути таз і напруж живіт.", "Викотись уперед настільки, наскільки поперек лишається рівним.", "Поверни ролик назад животом, не тазом. Почни з короткої відстані."],
+c:'Таз підкручений. Почни коротко, у бік стіни: вона не дасть викотитися задалеко. Прогинається поперек: скороти відстань.'},
+{k:'rot',off:1,n:2,r:[12,15],t:45,u:'на бік',v:[['Зовнішня ротація плеча','c'],['Зовнішня ротація з гантеллю лежачи','d']],s:["Стань боком до блока, трос на рівні ліктя, лікоть зігнутий на 90° біля корпуса.", "Відведи передпліччя назовні, лікоть не відривай.", "Повертай 2–3 секунди. Вага дуже легка."],
+c:'Лікоть притиснутий до корпуса, рух повільний. Чергуй із зап’ястями.'},
+{k:'wrist',off:1,n:2,r:[15,20],t:45,v:[['Розгинання зап’ястя','d']],s:["Поклади передпліччя на стегно долонею вниз, кисть звисає.", "Підніми кисть угору, пауза 1 с.", "Повільно опусти."],
+c:'Передпліччя лежить на стегні чи лаві. Легка вага.'}]}};
+// off: вправи поза програмою лишаються тут, щоб старі записи читалися й редагувалися
+const LIST=p=>DAYS[p].ex.filter(e=>!e.off),PAIRS={A:[['bench','pull']],B:[['ohp','row']],C:[['bench','curl'],['stepup','abwheel']]};
+const MOB=[['Кола стегнами: 5 у кожен бік'],['Кола плечима: 5 у кожен бік'],['90/90 для стегон: 2 рази на бік',40],['«Жаба»: 2 рази',40],['Вис на перекладині: 2 рази. Пропусти, якщо хват утомлений',25],['Розтяжка передпліч: 2 рази на руку',30],['Ротації плеча з гантеллю: 2×12–15 на бік',45,'rot:1'],['Розгинання зап’ястя: 2×15–20 на руку',45,'wrist:0']];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=x=>{const n=parseFloat(String(x??'').replace(',','.'));return isFinite(n)?n:null},f=n=>String(+(+n).toFixed(2)).replace('.',','),DAY=864e5;
+const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&!(n%100>11&&n%100<15)?b:c;
+
+/* ---------- сховище: спершу пристрій, потім акаунт ---------- */
+const APP=!!window.ZAL_APP;const LS='zal.v1';let S={docs:{},dirty:{}};
+try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.docs)S={docs:x.docs,dirty:x.dirty||{}}}catch{}
+let col=null,loaded=false,status='Підключаю збереження…',busy=false,ft=0;
+const cache=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{if(APP)setStatus('Телефон не дав зберегти запис. Звільни місце й зроби резервну копію.')}};
+const put=(id,b)=>{S.docs[id]={...b,u:Date.now()};S.dirty[id]=1;cache();later(900)};
+const del=id=>{delete S.docs[id];S.dirty[id]=1;cache();later(100)};
+const later=ms=>{if(APP){S.dirty={};cache();return}clearTimeout(ft);ft=setTimeout(flush,ms)};
+async function flush(){
+  if(!col||!loaded||busy)return;busy=true;let bad=false;
+  for(const id of Object.keys(S.dirty)){const b=S.docs[id];
+    try{b?await col.doc(id).set(JSON.parse(JSON.stringify(b))):await col.doc(id).delete();if(S.docs[id]===b)delete S.dirty[id]}
+    catch(e){bad=true;setStatus('Не вдалося зберегти в акаунт. Записи лишаються на цьому пристрої.')}}
+  busy=false;cache();
+  if(Object.keys(S.dirty).length)later(bad?20000:900);else setStatus('Записи збережено у твоєму акаунті.');
+}
+const setStatus=t=>{status=t;const e=$('status');if(e)e.textContent=t};
+function take(q){
+  let ch=false;const seen={},sure=!q.metadata.fromCache;
+  for(const d of q.docs){seen[d.id]=1;if(S.dirty[d.id])continue;const b=d.data(),o=S.docs[d.id];
+    if(!o||(sure&&o.u!==b.u)){S.docs[d.id]=JSON.parse(JSON.stringify(b));ch=true}}
+  if(sure){for(const id of Object.keys(S.docs))if(!seen[id]&&!S.dirty[id]){delete S.docs[id];ch=true}
+    if(!loaded){loaded=true;ch=true}clearTimeout(tm);setStatus('Записи збережено у твоєму акаунті.');cache();if(Object.keys(S.dirty).length)later(100)}
+  if(ch){if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))stale=true;else render()}
+}
+let stale=false,ready=Object.keys(S.docs).length>0;
+const offline=()=>{ready=true;if(APP){setStatus('Записи зберігаються на цьому телефоні.');render();return}setStatus('Акаунт недоступний. Записи поки лише на цьому пристрої.');if(!S.docs.draft)render()};
+const tm=setTimeout(offline,10000);
+async function connect(){
+  if(APP){clearTimeout(tm);return offline()}
+  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user&&await user.id();
+    if(!id){clearTimeout(tm);return offline()}
+    col=db.collection('data/users/'+id);col.onSnapshot(q=>{if(!q.metadata.fromCache)ready=true;take(q)},()=>{col=null;clearTimeout(tm);offline()});
+  }catch{clearTimeout(tm);offline()}
+}
+
+/* ---------- логіка програми ---------- */
+const all=()=>Object.entries(S.docs).filter(([i])=>i.startsWith('s_')).map(([id,b])=>({id,...b})).sort((a,b)=>b.at-a.at);
+const gyms=()=>all().filter(s=>DAYS[s.day]);
+const cfg=()=>S.docs.settings||{};
+const level=()=>cfg().mode==='start'?1:cfg().mode==='full'?0:gyms().length<3?1:gyms().length<9?2:0,starter=()=>level()===1,midway=()=>level()===2;
+const deload=()=>Date.now()-(cfg().deloadAt||0)<7*DAY;
+const needDeload=()=>{const g=gyms();if(!g.length||deload())return false;const from=cfg().deloadAt||0,a=g.filter(s=>s.at>from+7*DAY);return a.length>=10&&Date.now()-a[a.length-1].at>35*DAY};
+const nextDay=()=>{const g=gyms()[0];return g?'ABC'['ABC'.indexOf(g.day)+1]||'A':'A'};
+function target(e,st,dl,mid,v){let n=e.n,[lo,hi]=e.rv?.[v]||e.r;if(st&&e.m){n=Math.min(n,3);lo=hi=8}else if(mid&&e.m){n=Math.min(n,3);if(lo<6)[lo,hi]=[6,8]}if(st&&/^(bss|stepup|curl)$/.test(e.k))n=2;if(dl)n=Math.ceil(n/2);return{n,lo,hi}}
+const BEGIN={b:'Візьми вагу, з якою працювала останнім часом. Не пам’ятаєш: почни з порожнього грифа (зазвичай 20 кг) і додавай, доки маєш N в запасі.',d:'Візьми гантелі, з якими працювала останнім часом. Не пам’ятаєш: почни з легких і додавай, доки маєш N в запасі.',c:'Почни з легкої плитки й додавай, доки маєш N в запасі. Номери на різних тренажерах не збігаються.',x:'Обери варіант, де маєш N в запасі.'};
+const stepOf=(key,ty)=>/^(bench:0|ohp:1)$/.test(key)?1.25:STEP[ty];
+function advise(h,type,o={}){ // h: попередні записи вправи, найновіший перший; o.deload, o.gap (днів від останнього разу)
+  const l=h[0],st=o.st||STEP[type];if(!l)return{w:null,t:((o.key&&BEG1[o.key])||BEGIN[type]+(TIP0[o.key]?' '+TIP0[o.key]:'')).replace('N',o.start?'3 повтори':o.mid?'2–3 повтори':'1–2 повтори')};
+  const pl=e=>e.sets.slice(0,e.n),top=Math.max(...pl(l).map(s=>s.w||0)),low=e=>pl(e).some(s=>s.r<e.lo),brk=o.gap>=14;
+  const full=l.sets.length>=l.n&&pl(l).every(s=>s.r>=l.hi&&(s.w||0)===top),hard=l.feel===2;
+  if(type==='x')return{w:null,t:brk?'Була перерва: почни з нижньої межі повторів.':o.deload?'Легкий тиждень: той самий варіант, менше підходів.':hard?'Минулого разу було важко: лишай той самий варіант.':full?'Минулого разу все вдалося. Час ускладнити варіант.':'Спробуй додати повтор до минулого разу.'};
+  if(brk){const w=Math.min(top,Math.max(st,Math.floor(top*.9/st)*st));return{w,t:`Була перерва: почни легше, з ${f(w)} кг.`}}
+  if(o.deload)return{w:top,t:`Легкий тиждень: лишай ${f(top)} кг.`};
+  if(full&&hard)return{w:top,t:`Минулого разу було важко: лишай ${f(top)} кг.`};
+  if(full)return{w:top+st,t:`Минулого разу все вдалося: сьогодні ${f(top+st)} кг, це +${f(st)}.${type==='b'&&st<2?` Немає малих дисків: лишай ${f(top)} кг і роби на 1–2 повтори більше.`:type==='d'&&st/top>=.12?` Забагато або немає таких гантелей: лишай ${f(top)} кг і роби до ${l.hi+2} повторів.`:''}`};
+  if(low(l)&&h[1]&&low(h[1])){const w=Math.min(top,Math.max(st,Math.round(top*.9/st)*st));return{w,t:`Двічі було заважко: зменш до ${f(w)} кг.`}}
+  if(hard)return{w:top,t:`Було важко: лишай ${f(top)} кг і стільки ж повторів.`};
+  return{w:top,t:`Лишай ${f(top)} кг і додавай повтори.`}
+}
+const past=(d,k,v)=>gyms().filter(s=>s.day===d.day&&s.id!==d.id&&s.at<d.at).flatMap(s=>(s.ex||[]).filter(e=>e.k===k&&e.v===v&&e.sets.length).map(e=>({...e,at:s.at,dl:s.deload||s.load===2,ez:s.load===2})));
+const hist=(d,k,v)=>past(d,k,v).filter(e=>!e.dl);
+const adv0=(d,e,v)=>{const p=past(d,e.k,v),ty=e.v[v][1],o={key:e.k+':'+v,deload:d.deload,start:d.start&&e.m,mid:d.mid&&e.m,st:stepOf(e.k+':'+v,ty),gap:p[0]?(d.at-p[0].at)/DAY:0};
+  if(!p.length&&ty!=='x'){ // та сама вправа в іншому дні програми
+    const s=gyms().find(s=>s.day!==d.day&&s.id!==d.id&&s.at<d.at&&s.load!==2&&(s.ex||[]).some(q=>q.k===e.k&&q.v===v&&q.sets.length));
+    if(s){const q=s.ex.find(q=>q.k===e.k&&q.v===v&&q.sets.length),top=Math.max(...q.sets.map(z=>z.w||0)),st=stepOf(e.k+':'+v,ty),old=(d.at-s.at)/DAY>=14,g=target(e,d.start,d.deload,d.mid,v),k=old?.9:q.feel===2||q.lo<g.lo?.95:1,w=k===1?top:Math.min(top,Math.max(ty==='b'&&top>=20?20:st,Math.floor(top*k/st)*st));
+      return{w,t:`У тренуванні ${s.day} було ${f(top)} кг: ${w===top?'лишай стільки ж':'почни з '+f(w)+' кг'}.`}}}
+  return advise(p.filter(q=>!q.dl),ty,o)};
+// dv: варіант, з якого радимо починати; власний вибір після цієї зміни програми зберігається
+const PV=Date.UTC(2026,11,26,17);
+const lastV=(day,e)=>{const g=gyms().find(s=>s.day===day),v=g?.ex?.find(q=>q.k===e.k)?.v;if(e.alt)return v===0?1:0;return e.v[v]&&!(e.dv!=null&&v===0&&g.at<PV)?v:e.dv||0};
+const JOINT={shoulder:'плече',elbow:'лікоть',wrist:'зап’ястя',fingers:'пальці',back:'поперек',hip:'стегно',knee:'коліно',ankle:'щиколотка'};
+// які вправи навантажують суглоб: скарга в одній вправі стосується й інших
+const LOADS={shoulder:'bench ohp pull row rot abwheel',elbow:'bench ohp pull row wrist',wrist:'bench ohp pull row wrist abwheel',fingers:'pull row rdl wrist',back:'squat rdl row hip abwheel crunch',hip:'squat rdl hip bss stepup crunch',knee:'squat bss stepup hip curl',ankle:'squat calf bss stepup'};
+const jn=j=>JOINT[j]||'щось у суглобі';
+const lastJ=(d,e)=>{let own=false,seen={};for(const g of gyms()){if(g.id===d.id||g.at>=d.at)continue;const near=d.at-g.at<=14*DAY;if(!near&&own)return null;
+    for(const q of g.ex||[]){if(q.k!==e.k||!q.sets.length)continue;if(q.joint==='ok')return null;if(q.joint&&(!own||near))return{j:q.joint,own:true};own=true}
+    if(near)for(const q of g.ex||[])if(LOADS[q.joint]?.split(' ').includes(e.k))return{j:q.joint,own:false}}return null};
+// порада з урахуванням стану сьогодні (d.load: 1 без додавання, 2 легше) і дискомфорту минулого разу
+const adv=(d,e,v)=>{const a=adv0(d,e,v),ty=e.v[v][1],st=stepOf(e.k+':'+v,ty),J=lastJ(d,e),P=past(d,e.k,v)[0],l=hist(d,e.k,v)[0],top=l?Math.max(...l.sets.slice(0,l.n).map(s=>s.w||0)):a.w;
+  if(ty==='b'&&a.w!=null&&a.w<20&&top>=20){a.t=a.t.replace(f(a.w)+' кг','20 кг');a.w=20} // порожній гриф легшим не буває
+  if(P?.ez)a.t=a.t.replace('Минулого разу','Останнього звичайного разу');
+  const cap=a.w==null?null:Math.min(a.w,top||a.w),alt=ty==='b'&&cap<=20&&TIP0[e.k+':'+v]?' '+TIP0[e.k+':'+v]:'',now=d.ready?.j==='0',pain=J?(J.own?`Минулого разу турбувало: ${jn(J.j)}. `:`Нещодавно турбувало: ${jn(J.j)}. `):now?'Сьогодні є біль у суглобі. ':'';
+  if(d.load===2){if(cap==null)return{w:a.w,t:pain+(ty==='x'?'Сьогодні легше: обери простіший варіант і лишай 3–4 повтори в запасі.':a.t.replace(/маєш (3|2–3|1–2) повтори/,'маєш 3–4 повтори'))};
+    let w=Math.min(cap,Math.max(ty==='b'?Math.min(20,cap):st,Math.floor(cap*.9/st)*st));if((cap-w)/cap>.2)w=cap;return{w,t:pain+(w===cap?`Сьогодні легше: лишай ${f(w)} кг, але зупиняйся з 3–4 повторами в запасі.`:`Сьогодні легше: ${f(w)} кг і 3–4 повтори в запасі.`)+(pain?alt:'')}}
+  if(J||now){if(cap==null)return{w:a.w,t:pain+(ty==='x'?'Лишай той самий або простіший варіант, рухайся без болю.':a.t)};return{w:cap,t:pain+(ty==='b'&&cap<=20?`Не додавай: ${f(cap)} кг, лише без болю.`:`Не додавай: ${f(cap)} кг або менше, лише без болю.`)+alt}}
+  if(P?.ez&&P.feel===2&&cap!=null&&a.w>cap)return{w:cap,t:`Легший день був важким: поки не додавай, ${f(cap)} кг.`};
+  if(d.load===1&&!d.deload){if(cap==null)return{w:a.w,t:ty==='x'&&l?'Сьогодні без ускладнень: той самий варіант.':a.t};if(a.w>cap)return{w:cap,t:`Сьогодні без додавання: лишай ${f(cap)} кг.`}}
+  return a};
+const extra=x=>{const o={};for(const n of['feel','felt','side','joint'])if(x[n]!=null&&!(Array.isArray(x[n])&&!x[n].length))o[n]=x[n];return o};
+function fresh(day,e,v,d){const g=target(e,d.start,d.deload,d.mid,v);if(d.load===2&&!d.deload)g.n=Math.max(2,g.n-1);const h=hist(d,e.k,v),a=adv(d,e,v),same=h[0]&&a.w===Math.max(...h[0].sets.slice(0,h[0].n).map(s=>s.w||0));
+  return{k:e.k,v,...g,sets:Array.from({length:g.n},(_,i)=>({w:a.w,r:same&&h[0].sets[i]?Math.min(g.hi,h[0].feel===2?h[0].sets[i].r:Math.max(g.lo,h[0].sets[i].r)):g.lo,ok:false}))}}
+
+/* ---------- показ руху ----------
+   Фігура збоку: h таз, t нахил корпуса в градусах, f стопа, a кисть (f2, a2 дальні). Коліна й лікті рахуються самі.
+   p початок і кінець руху, low=1: перша половина є опусканням, w підписи, q снаряд, x нерухоме, k/e напрям коліна й ліктя. */
+const box=(x,y,w,h)=>`M${x+4} ${y}h${w-8}q4 0 4 4v${h-8}q0 4-4 4h${8-w}q-4 0-4-4v${8-h}q0-4 4-4z`,ln=(a,b,c,d)=>`M${a} ${b}L${c} ${d}`,ring=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const DN=['Опускайся повільно','Вставай'],UP=['Піднімай','Опускай повільно'],PR=['Опускай повільно','Вижимай'],PL=['Тягни','Повертай повільно'];
+const LIE={h:[140,138],t:-90,f:[168,184]},SEAT={h:[108,146],t:-6,f:[144,184]};
+const MOVE={
+'squat:0':{low:1,w:DN,e:-1,q:'back',p:[{h:[112,109],t:4,f:[115,184],a:[111,68]},{h:[88,148],t:38,f:[115,184],a:[113,116]}]},
+'squat:1':{low:1,w:DN,q:'db',p:[{h:[112,109],t:2,f:[115,184],a:[130,76]},{h:[90,150],t:26,f:[115,184],a:[128,122]}]},
+'squat:2':{low:1,w:['Згинай коліна повільно','Відштовхуй платформу'],q:'plate',x:[box(60,154,60,12),ln(74,150,36,104)],p:[{h:[82,146],t:-48,f:[134,95],a:[84,146]},{h:[82,146],t:-48,f:[112,117],a:[84,146]}]},
+'bench:0':{low:1,w:PR,q:'bar',x:[box(62,148,96,8),ln(76,156,76,190),ln(144,156,144,190)],p:[{...LIE,a:[94,90]},{...LIE,a:[104,124]}]},
+'bench:1':{low:1,w:PR,q:'db',x:[box(62,148,96,8),ln(76,156,76,190),ln(144,156,144,190)],p:[{...LIE,a:[94,90]},{...LIE,a:[104,126]}]},
+'bench:2':{low:1,w:['Опускайся повільно','Відштовхуйся'],e:-1,k:1,p:[{h:[118,151],t:-70,f:[190,177],a:[74,186]},{h:[118,170],t:-85,f:[192,180],a:[74,186]}]},
+'pull:0':{w:PL,q:'grip',c:[116,2],x:[box(84,150,46,9),ln(107,159,107,190),box(126,124,26,9)],p:[{h:[106,142],t:-2,f:[140,184],a:[114,48]},{h:[106,142],t:-12,f:[140,184],a:[112,92]}]},
+'pull:1':{w:['Підтягуйся','Опускайся повільно'],q:'band',x:[ring(114,20,4)],p:[{h:[110,116],t:0,f:[94,178],a:[114,22]},{h:[100,71],t:-9,f:[86,135],a:[114,22]}]},
+'pull:2':{w:['Підтягуйся','Опускайся повільно'],x:[ring(114,20,4)],p:[{h:[110,116],t:0,f:[94,178],a:[114,22]},{h:[100,71],t:-9,f:[86,135],a:[114,22]}]},
+'calf:0':{w:['Вгору на носки','Опускайся повільно'],q:'db',toe:[126,177],x:[box(114,180,50,10)],p:[{h:[112,109],t:0,f:[111,184],a:[114,111]},{h:[114,92],t:0,f:[115,166],a:[116,94]}]},
+'calf:1':{w:['Вгору на носки','Опускайся повільно'],q:'yoke',toe:[126,177],x:[box(114,180,50,10)],p:[{h:[112,109],t:0,f:[111,184],a:[126,72]},{h:[114,92],t:0,f:[115,166],a:[128,55]}]},
+'calf:2':{w:['Вгору на носки','Опускайся повільно'],toe:[126,177],x:[box(114,180,50,10)],p:[{h:[112,109],t:0,f:[111,184],a:[130,100]},{h:[114,92],t:0,f:[115,166],a:[132,83]}]},
+'pallof:0':{top:'press',w:['Випрями руки','Повертай до грудей']},
+'pallof:1':{w:['Піднімай таз','Опускай повільно'],x:[],p:[{h:[118,180],t:-62,f:[192,184],a:[92,188],a2:[78,112]},{h:[119,164],t:-78,f:[192,184],a:[92,188],a2:[74,106]}]},
+'rdl:0':{low:1,w:['Таз назад, опускай повільно','Таз уперед, вставай'],q:'bar',p:[{h:[112,110],t:2,f:[114,184],a:[122,111]},{h:[92,113],t:70,f:[112,184],a:[122,146]}]},
+'rdl:1':{low:1,w:['Таз назад, опускай повільно','Таз уперед, вставай'],q:'db',p:[{h:[112,110],t:2,f:[114,184],a:[122,111]},{h:[92,113],t:70,f:[112,184],a:[122,146]}]},
+'ohp:0':{w:['Вижимай угору','Опускай повільно'],q:'db',x:[box(84,152,46,9),ln(107,161,107,190),ln(88,152,82,92)],p:[{...SEAT,a:[120,96]},{...SEAT,a:[106,52]}]},
+'ohp:1':{w:['Вижимай угору','Опускай повільно'],q:'bar',p:[{h:[112,110],t:-2,f:[114,184],a:[126,62]},{h:[112,110],t:2,f:[114,184],a:[114,15]}]},
+'ohp:2':{w:['Вижимай угору','Опускай повільно'],q:'lever',x:[box(84,152,46,9),ln(107,161,107,190),ln(88,152,82,92)],p:[{...SEAT,a:[122,98]},{...SEAT,a:[110,53]}]},
+'bench:3':{w:['Вижимай уперед','Повертай повільно'],q:'lever',x:[box(84,152,46,9),ln(107,161,107,190),ln(88,152,82,92)],p:[{...SEAT,a:[124,104]},{...SEAT,a:[160,102]}]},
+'rdl:2':{w:['Згинай коліна, п’яти під сидіння','Випрямляй повільно'],q:'lever',x:[box(84,152,46,9),ln(107,161,107,190),ln(88,152,82,92)],p:[{h:[108,146],t:-10,f:[182,150],a:[112,150]},{h:[108,146],t:-10,f:[136,182],a:[112,150]}]},
+'bss:2':{low:1,w:['Згинай коліно повільно','Відштовхуй платформу'],q:'plate',x:[box(60,154,60,12),ln(74,150,36,104)],p:[{h:[82,146],t:-48,f:[134,95],f2:[128,182],a:[84,146]},{h:[82,146],t:-48,f:[112,117],f2:[128,182],a:[84,146]}]},
+'bss:0':{low:1,w:DN,q:'db',x:[box(34,156,48,9),ln(42,165,42,190),ln(74,165,74,190)],p:[{h:[112,114],t:8,f:[136,184],f2:[62,150],a:[118,117]},{h:[106,146],t:14,f:[136,184],f2:[62,150],a:[117,150]}]},
+'bss:1':{low:1,w:DN,x:[box(34,156,48,9),ln(42,165,42,190),ln(74,165,74,190)],p:[{h:[112,114],t:8,f:[136,184],f2:[62,150],a:[134,94]},{h:[106,146],t:14,f:[136,184],f2:[62,150],a:[134,126]}]},
+'row:0':{w:PL,q:'grip',c:[228,112],x:[box(62,158,62,9),ln(74,167,74,190),ln(112,167,112,190),ln(160,140,160,178)],p:[{h:[90,150],t:10,f:[152,162],a:[146,112]},{h:[90,150],t:-5,f:[152,162],a:[104,126]}]},
+'row:1':{w:PL,q:'db',x:[box(120,150,84,9),ln(132,159,132,190),ln(192,159,192,190)],p:[{h:[92,114],t:78,f:[88,184],a:[130,152],a2:[148,150]},{h:[92,114],t:78,f:[88,184],a:[112,118],a2:[148,150]}]},
+'crunch:0':{w:['Підкручуй таз','Опускай повільно'],p:[{h:[120,180],t:-90,f:[152,146],a:[122,187]},{h:[118,174],t:-99,f:[110,126],a:[122,187]}]},
+'crunch:1':{w:['Піднімай коліна','Опускай повільно'],x:[ring(114,18,4)],p:[{h:[111,114],t:0,f:[111,189],a:[114,20]},{h:[106,111],t:-8,f:[132,140],a:[114,20]}]},
+'crunch:2':{w:['Піднімай ноги','Опускай повільно'],x:[ring(114,18,4)],p:[{h:[111,114],t:0,f:[111,189],a:[114,20]},{h:[106,111],t:-10,f:[180,110],a:[114,20]}]},
+'hip:0':{w:['Таз угору','Опускай повільно'],q:'hip',x:[box(36,142,46,48)],p:[{h:[116,166],t:-52,f:[160,184],a:[112,154]},{h:[124,137],t:-88,f:[160,184],a:[120,125]}]},
+'hip:1':{w:['Таз угору','Опускай повільно'],p:[{h:[116,180],t:-91,f:[152,184],f2:[186,154],a:[118,187]},{h:[112,160],t:-117,f:[152,184],f2:[176,124],a:[118,187]}]},
+'hip:2':{w:['Таз угору','Опускай повільно'],q:'hippad',x:[box(36,142,46,48)],p:[{h:[116,166],t:-52,f:[160,184],a:[112,154]},{h:[124,137],t:-88,f:[160,184],a:[120,125]}]},
+'stepup:0':{w:['Вставай верхньою ногою','Опускайся повільно'],q:'db',x:[box(124,160,64,30)],p:[{h:[106,113],t:16,f:[142,153],f2:[94,184],a:[122,117]},{h:[138,80],t:2,f:[142,153],f2:[126,150],a:[142,82]}]},
+'stepup:1':{w:['Вставай верхньою ногою','Опускайся повільно'],x:[box(124,160,64,30)],p:[{h:[106,113],t:16,f:[142,153],f2:[94,184],a:[138,96]},{h:[138,80],t:2,f:[142,153],f2:[126,150],a:[160,62]}]},
+'abwheel:0':{low:1,w:['Викочуйся повільно','Повертайся животом'],k:1,q:'wheel',p:[{h:[146,146],t:-50,f:[187,184],a:[98,164]},{h:[121,159],t:-78,f:[187,184],a:[36,178]}]},
+'abwheel:1':{low:1,w:['Опускай ногу й руку','Повертай'],p:[{h:[120,182],t:-90,f:[158,146],f2:[158,146],a:[76,134],a2:[76,134]},{h:[120,182],t:-90,f:[193,174],f2:[158,146],a:[76,134],a2:[32,162]}]},
+'rot:0':{top:'rot',w:['Відводь назовні','Повертай повільно']},
+'rot:1':{w:['Піднімай передпліччя','Опускай повільно'],q:'db',el:[108,164],p:[{h:[126,176],t:-86,f:[190,184],a:[120,184]},{h:[126,176],t:-86,f:[190,184],a:[114,140]}]},
+'wrist:0':{top:'wrist',w:['Кисть угору','Опускай повільно']}};
+MOVE['stepup:2']=MOVE['bss:0'];
+Object.assign(MOVE,{ // мобільність: loop рух по колу, hold довга пауза в кінці
+'warm:A0':{low:1,w:['Веди коліно до стіни','Повертай назад'],x:[ln(178,20,178,190)],p:[{h:[126,117],t:6,f:[150,184],f2:[88,182],a:[171,78]},{h:[140,124],t:4,f:[150,184],f2:[90,180],a:[171,82]}]},
+'warm:A1':{hold:1,w:['Сядь і розсувай коліна ліктями','Вставай'],p:[{h:[112,109],t:4,f:[115,184],a:[130,80]},{h:[88,167],t:33,f:[115,184],a:[130,128]}]},
+'warm:A2':{w:['Лікоть угору, до стелі','Лікоть до протилежної руки'],p:[{h:[100,146],t:84,f:[62,184],a:[150,130],a2:[153,185]},{h:[100,146],t:84,f:[62,184],a:[150,122],a2:[153,185]}]},
+'warm:B0':{low:1,w:['Таз назад, палиця торкається спини','Таз уперед, вставай'],p:[{h:[112,110],t:2,f:[114,184],a:[100,62]},{h:[92,114],t:66,f:[112,184],a:[132,80]}]},
+'warm:B1':{w:['Рука до стелі, поглядом за нею','Долоня на підлогу'],p:[{h:[106,147],t:74,f:[160,184],f2:[50,180],a:[158,186],a2:[156,185]},{h:[106,147],t:74,f:[160,184],f2:[50,180],a:[154,86],a2:[156,185]}]},
+'warm:B2':{w:['Веди руки вгору по стіні','Опускай лікті'],x:[ln(96,20,96,190)],p:[{h:[112,111],t:0,f:[118,184],a:[108,40]},{h:[112,111],t:0,f:[118,184],a:[108,8]}]},
+'warm:C0':{w:['Таз угору, стисни сідниці','Опускай повільно'],p:[{h:[116,180],t:-91,f:[152,184],a:[118,187]},{h:[112,160],t:-117,f:[152,184],a:[118,187]}]},
+'warm:C1':{hold:1,w:['Підкрути таз і подай уперед','Повернись'],p:[{h:[112,146],t:6,f:[152,184],f2:[64,182],a:[120,140]},{h:[127,149],t:-4,f:[152,184],f2:[64,182],a:[130,140]}]},
+'warm:C2':{low:1,w:['Опусти груди між лопатками','Відштовхни підлогу'],p:[{h:[118,150],t:-70,f:[190,177],a:[74,186]},{h:[118,152],t:-72.5,f:[190,177],a:[74,186]}]},
+'map':{still:1,w:[''],p:[{h:[112,109],t:0,f:[112,184],a:[116,112]},{h:[112,109],t:0,f:[112,184],a:[116,112]}]},
+'mob:0':{loop:1,w:['Коліно вгору перед собою','Відведи коліно вбік','Заведи коліно назад','Поверни ногу вниз'],p:[{h:[112,109],t:0,f:[112,184],f2:[112,184],a:[126,96]},{h:[112,109],t:0,f:[112,184],f2:[146,146],a:[126,96]}]},
+'mob:1':{loop:1,w:['Рука вперед і вгору','Угору, біля вуха','Назад і вниз','До стегна'],p:[{h:[112,109],t:0,f:[112,184],a:[116,112]},{h:[112,109],t:0,f:[112,184],a:[114,14]}]},
+'mob:2':{hold:1,w:['Нахились із рівною спиною й дихай','Повернись'],p:[{h:[106,180],t:6,f:[166,184],f2:[60,184],a:[142,186]},{h:[106,180],t:44,f:[166,184],f2:[60,184],a:[176,186]}]},
+'mob:3':{hold:1,w:['Таз назад, дихай у розтяг','Повернись уперед'],p:[{h:[100,160],t:86,f:[62,184],a:[172,184]},{h:[92,164],t:84,f:[62,184],a:[172,184]}]},
+'mob:4':{hold:1,w:['Опусти плечі від вух','Розслаб плечі'],x:[ring(114,18,4)],p:[{h:[111,114],t:0,f:[106,186],a:[114,20]},{h:[111,110],t:0,f:[106,182],a:[114,20]}]},
+'mob:5':{hold:1,w:['Тягни пальці до себе','Відпусти'],p:[{h:[112,109],t:0,f:[112,184],a:[158,72]},{h:[112,109],t:0,f:[112,184],a:[158,72]}]}});
+const ik=(p,q,L,dir)=>{let x=q[0]-p[0],y=q[1]-p[1];const D=Math.hypot(x,y)||1,d=Math.min(D,2*L-.01),g=Math.sqrt(L*L-d*d/4)*dir;x/=D;y/=D;return[[p[0]+x*d/2-y*g,p[1]+y*d/2+x*g],[p[0]+x*d,p[1]+y*d]]};
+const mix=(a,b,u)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*u):a+(b-a)*u;
+const P3=(a,b,c)=>`M${a.map(n=>n.toFixed(1))}L${b.map(n=>n.toFixed(1))}L${c.map(n=>n.toFixed(1))}`;
+/* М'язи, точки техніки й типові помилки. Основа: огляди ЕМГ-досліджень і посібники з техніки (джерела внизу картки).
+   m основні, z допоміжні; c підказки [точка тіла, текст]; e текст помилки; bad пози для показу помилки */
+const MUS={quad:'квадрицепс (перед стегна)',glu:'сідниці',ham:'задня поверхня стегна',calf:'литки',ere:'розгиначі спини',abs:'прес',obl:'косі м’язи живота',lat:'найширші м’язи спини',pec:'груди',trap:'верх спини',del:'плечі',bic:'біцепс',tri:'трицепс',fore:'передпліччя',hf:'згиначі стегна',glm:'бокові сідничні',rc:'обертальна манжета плеча',addu:'внутрішній бік стегна',flex:'згиначі пальців і зап’ястя'};
+const SQ={m:['quad','glu'],z:['addu','ere','abs'],c:[['b','Спина рівна, живіт напружений'],['kn','Коліна йдуть за напрямком носків'],['f','П’яти притиснуті до підлоги']],e:'П’яти відриваються, спина округлюється й падає вперед.'};
+const BN={m:['pec','tri'],z:['del'],c:[['s','Лопатки зведені й притиснуті до лави'],['a','Опускай до нижньої частини грудей'],['h','Таз лишається на лаві']],e:'Таз відривається від лави, поперек сильно прогинається.',bad:{b:-3,p:[{h:[140,132],t:-96,f:[168,184],a:[94,90]},{h:[140,128],t:-99,f:[168,184],a:[104,124]}]}};
+const PU={m:['lat'],z:['bic','trap'],c:[['s','Спершу опусти плечі від вух'],['el','Веди лікті вниз'],['h','Тіло не гойдається']],e:'Тіло розгойдується, плечі підтягнуті до вух.',bad:{p:[{h:[96,117],t:15,f:[70,172],a:[114,22]},{h:[118,88],t:-22,f:[124,158],a:[114,22]}]}};
+const CF={m:['calf'],z:[],c:[['f','П’ята опускається нижче сходинки'],['kn','Коліна майже прямі'],['h','Угорі затримайся на 1 с']],e:'Короткий рух: п’ята не доходить донизу.',bad:{p:[{h:[112,104],t:0,f:[112,179],a:[114,106]},{h:[113,99],t:0,f:[114,173],a:[115,101]}]}};
+const RD={m:['ham','glu'],z:['ere'],c:[['h','Таз іде назад'],['b','Спина рівна від таза до голови'],['a','Вага ковзає біля ніг'],['kn','Коліна трохи зігнуті й майже не рухаються']],e:'Спина округлюється, вага відходить від ніг.',bad:{b:13,p:[{h:[112,110],t:2,f:[114,184],a:[122,111]},{h:[106,114],t:76,f:[112,184],a:[148,152]}]}};
+const OH={m:['del'],z:['tri','trap'],c:[['b','Ребра вниз, поперек не прогинається'],['a','Вага йде вгору над плечима'],['h','Сідниці напружені']],e:'Поперек прогинається, вага йде вперед.'};
+const BS={m:['quad','glu'],z:['ham','glm'],c:[['f','Тисни всією передньою стопою'],['kn','Коліно йде за носком'],['h','Опускайся рівно вниз']],e:'Корпус падає вперед, вага переходить на носок.',bad:{b:7,p:[{h:[110,114],t:22,f:[136,184],f2:[62,150],a:[132,120]},{h:[108,144],t:58,f:[137,178],f2:[62,150],a:[154,166]}]}};
+const LR={m:['abs'],z:['obl','hf'],c:[['h','Підкручуй таз, не лише піднімай ноги'],['s','Плечі активні, не висни на суглобах'],['f','Опускай ноги повільно']],e:'Тіло розгойдується, рух робить інерція.',bad:{p:[{h:[98,114],t:14,f:[80,186],a:[114,20]},{h:[128,110],t:-20,f:[166,138],a:[114,20]}]}};
+const HT={m:['glu'],z:['ham','ere','quad'],c:[['kn','Угорі гомілка вертикальна'],['h','Стисни сідниці, таз трохи підкручений'],['b','Ребра вниз, поперек не прогинай']],e:'Угорі прогинається поперек замість роботи сідниць.',bad:{b:-10,p:[{h:[116,166],t:-52,f:[160,184],a:[112,154]},{h:[124,130],t:-90,f:[160,184],a:[120,116]}]}};
+const SU={m:['glu','quad'],z:['ham','calf'],c:[['f','Уся стопа на блоці'],['kn','Коліно йде за носком'],['h','Встань силою верхньої ноги']],e:'Корпус завалюється, нижня нога відштовхує.',bad:{b:7,p:[{h:[100,116],t:50,f:[142,153],f2:[84,178],a:[134,132]},{h:[132,86],t:30,f:[142,153],f2:[104,150],a:[156,92]}]}};
+const ST=['Тягнуться найбільше','Також тягнуться'];
+const TECH={
+'warm:A0':{l:ST,m:['calf'],z:[],c:[['f','П’ята притиснута до підлоги'],['kn','Коліно йде над середніми пальцями'],['h','Таз дивиться прямо на стіну']],e:'П’ята відривається або стопа завалюється всередину.'},
+'warm:A1':{l:ST,m:['addu','glu'],z:['calf'],c:[['f','П’яти на підлозі'],['kn','Коліна над носками, ліктями розсувай їх'],['b','Груди вгору, спина довга']],e:'П’яти відриваються, спина округлюється.'},
+'warm:A2':{m:['trap','obl'],z:['rdel'],c:[['h','Таз не рухається'],['b','Повертається грудний відділ, а не поперек'],['a','Поглядом веди за ліктем']],e:'Таз завалюється вбік слідом за рукою.'},
+'warm:B0':{m:['ham','glu'],z:['ere'],c:[['h','Таз іде назад'],['b','Палиця торкається потилиці, лопаток і таза'],['kn','Коліна м’яко зігнуті']],e:'Палиця відривається від таза: спина округлилася.'},
+'warm:B1':{m:['obl','glu'],z:['hf','trap'],c:[['kn','Переднє коліно над стопою'],['b','Повертай грудну клітку, а не таз'],['f','Задня нога довга й напружена']],e:'Поперек провисає, переднє коліно падає всередину.'},
+'warm:B2':{m:['trap','del'],z:['rc'],c:[['b','Поперек і ребра біля стіни'],['a','Передпліччя ковзають по стіні'],['s','Плечі не тягни до вух']],e:'Поперек відривається від стіни, щоб руки дійшли вище.'},
+'warm:C0':{m:['glu'],z:['ham'],c:[['f','Тисни п’ятами в підлогу'],['h','Угорі стисни сідниці на 2 секунди'],['b','Поперек не прогинай']],e:'Піднімаєш таз попереком, а не сідницями.'},
+'warm:C1':{l:ST,m:['hf','quad'],z:[],c:[['h','Підкрути таз під себе'],['b','Ребра вниз, корпус рівний'],['f','Уся передня стопа на підлозі']],e:'Прогинаєш поперек замість розтягу спереду стегна.'},
+'warm:C2':{m:['trap'],z:['pec','abs'],c:[['a','Лікті прямі весь час'],['s','Рухаються лише лопатки, на 2–3 см. Відштовхує підлогу передній зубчастий м’яз на ребрах, на моделі він не підсвічений'],['h','Тіло рівне, таз не провисає']],e:'Згинаєш лікті, і виходить віджимання.'},
+'mob:0':{m:['glm','hf'],z:['glu','ere'],c:[['h','Таз не рухається'],['kn','Малюй коліном якнайбільше коло'],['b','Поперек не прогинається']],e:'Таз і поперек крутяться замість стегна.'},
+'mob:1':{m:['del','rc'],z:['trap','lat'],c:[['a','Веди рукою найбільше коло без болю'],['b','Ребра вниз, поперек не прогинай'],['s','Плече не тягни до вуха']],e:'Прогинаєш спину, щоб завести руку далі.'},
+'mob:2':{l:ST,m:['glu'],z:['glm'],c:[['b','Нахил із рівною спиною'],['kn','Коліно зігнуте приблизно на 90°'],['h','Таз дивиться вперед, на передню гомілку']],e:'Спина округлюється, вага падає на коліно.'},
+'mob:3':{l:ST,m:['addu'],z:['glu'],c:[['kn','Коліна широко, гомілки паралельні'],['h','Таз іде назад'],['b','Поперек рівний']],e:'Поперек провисає, коліна розведені до болю.'},
+'mob:4':{l:ST,m:['lat'],z:['trap'],c:[['a','Руки трохи ширше за плечі'],['s','Опусти плечі від вух'],['f','Ноги висять спокійно']],e:'Висиш на розслаблених плечах через біль або гойдаєшся.'},
+'mob:5':{l:ST,m:['flex'],z:['bic'],c:[['el','Лікоть прямий, але не заламаний'],['a','Тягни за долоню, а не за кінчики пальців'],['s','Плече опущене']],e:'Тягнеш ривком або до болю в зап’ясті.'},
+'squat:0':{...SQ,bad:{b:9,toe:[130,186],p:[{h:[112,109],t:6,f:[115,184],a:[112,70]},{h:[90,142],t:60,f:[116,174],a:[122,130]}]}},
+'squat:1':{...SQ,c:[['a','Гантель біля грудей'],['kn','Коліна йдуть за напрямком носків'],['f','П’яти притиснуті до підлоги']],bad:{b:9,toe:[130,186],p:[{h:[112,109],t:6,f:[115,184],a:[132,78]},{h:[90,142],t:58,f:[116,174],a:[146,138]}]}},
+'squat:2':{m:['quad','glu'],z:['ham'],c:[['b','Поперек і таз притиснуті до спинки'],['kn','Коліна не заламуй до кінця'],['f','Тисни всією стопою']],e:'Таз відривається від спинки в нижній точці.',bad:{b:9,p:[{h:[82,146],t:-48,f:[134,95],a:[84,146]},{h:[90,134],t:-62,f:[106,122],a:[84,142]}]}},
+'bench:0':BN,'bench:1':BN,
+'bench:2':{m:['pec','tri'],z:['del','abs'],c:[['h','Тіло рівне від голови до п’ят'],['el','Лікті трохи назад, не в боки'],['b','Живіт напружений']],e:'Таз провисає, поперек прогинається.',bad:{b:-8,p:[{h:[112,167],t:-52,f:[190,177],a:[74,186]},{h:[112,181],t:-74,f:[190,181],a:[74,186]}]}},
+'pull:0':{...PU,c:[['s','Спершу опусти плечі від вух'],['el','Веди лікті вниз'],['b','Нахил назад невеликий і сталий']],e:'Корпус відхиляється назад, вагу тягне інерція.',bad:{p:[{h:[106,142],t:4,f:[140,184],a:[114,48]},{h:[106,142],t:-40,f:[140,184],a:[106,98]}]}},
+'pull:1':PU,'pull:2':PU,'calf:0':CF,'calf:1':CF,'calf:2':CF,
+'pallof:0':{m:['obl'],z:['abs'],c:[['a','Руки йдуть прямо від грудей'],['t','Плечі й таз не повертаються до троса'],['b','Живіт напружений, дихай']],e:'Трос розвертає корпус. Зменш вагу.'},
+'pallof:1':{m:['obl'],z:['glm','abs'],c:[['el','Лікоть під плечем'],['h','Таз угору до прямої лінії'],['s','Плече не провалюється до вуха']],e:'Таз лишається низько, тіло не вирівнюється.',bad:{p:[{h:[118,182],t:-60,f:[192,184],a:[92,188],a2:[78,112]},{h:[118,178],t:-64,f:[192,184],a:[92,188],a2:[78,112]}]}},
+'rdl:0':RD,'rdl:1':RD,
+'ohp:0':{...OH,c:[['b','Спина на спинці, поперек не прогинай'],['a','Вага йде вгору над плечима'],['el','Лікті трохи попереду корпуса']],bad:{b:-10,p:[{h:[112,146],t:-10,f:[144,184],a:[122,98]},{h:[116,146],t:-22,f:[144,184],a:[116,56]}]}},
+'ohp:1':{...OH,bad:{b:-10,p:[{h:[114,110],t:-8,f:[114,184],a:[126,64]},{h:[122,110],t:-18,f:[114,184],a:[122,18]}]}},
+'ohp:2':{...OH,c:[['b','Спина на спинці, поперек не прогинай'],['a','Не випрямляй лікті ривком'],['s','Плечі не тягни до вух']],bad:{b:-10,p:[{h:[112,146],t:-10,f:[144,184],a:[122,98]},{h:[116,146],t:-22,f:[144,184],a:[116,56]}]}},
+'bench:3':{m:['pec','tri'],z:['del'],c:[['b','Спина й таз на спинці'],['s','Лопатки зведені й опущені'],['el','Лікті трохи нижче плечей']],e:'Плечі йдуть уперед, лопатки відриваються від спинки.'},
+'rdl:2':{m:['ham'],z:['calf'],c:[['kn','Коліна навпроти осі тренажера'],['h','Таз притиснутий до сидіння'],['f','Згинай до кінця, повертай 3 секунди']],e:'Таз відривається, вагу кидають назад ривком.'},
+'bss:2':{m:['quad','glu'],z:['ham'],c:[['b','Поперек і таз на спинці'],['kn','Коліно в напрямку носка'],['f','Тисни всією стопою']],e:'Таз завалюється вбік або відривається від спинки.'},
+'bss:0':BS,'bss:1':BS,'stepup:2':BS,
+'row:0':{m:['lat','trap'],z:['bic','del'],c:[['el','Лікті йдуть назад біля тіла'],['s','У кінці зведи лопатки'],['b','Корпус майже нерухомий']],e:'Корпус розгойдується, тягне спина й інерція.',bad:{b:6,p:[{h:[90,150],t:38,f:[152,162],a:[166,122]},{h:[90,150],t:-28,f:[152,162],a:[94,124]}]}},
+'row:1':{m:['lat','trap'],z:['bic','del'],c:[['b','Спина рівна, як стіл'],['el','Лікоть іде до стегна'],['s','Плечі не розвертаються']],e:'Спина округлюється, корпус допомагає ривком.',bad:{b:12,p:[{h:[92,114],t:80,f:[88,184],a:[130,152],a2:[148,150]},{h:[92,114],t:60,f:[88,184],a:[116,112],a2:[148,150]}]}},
+'crunch:0':{m:['abs'],z:['obl'],c:[['h','Таз відривається від підлоги'],['kn','Коліна йдуть до грудей'],['s','Плечі лишаються на підлозі']],e:'Рухаються лише ноги, таз лежить на підлозі.',bad:{p:[{h:[120,180],t:-90,f:[164,160],a:[122,187]},{h:[120,180],t:-90,f:[122,132],a:[122,187]}]}},
+'crunch:1':LR,'crunch:2':LR,'hip:0':HT,'hip:2':HT,
+'hip:1':{m:['glu'],z:['ham'],c:[['f','Тисни п’ятою в підлогу'],['h','Таз угору, стисни сідниці'],['b','Поперек не прогинай']],e:'Таз не доходить до прямої лінії.',bad:{p:[{h:[116,180],t:-91,f:[152,184],f2:[186,154],a:[118,187]},{h:[114,171],t:-104,f:[152,184],f2:[180,142],a:[118,187]}]}},
+'stepup:0':SU,'stepup:1':SU,
+'abwheel:0':{m:['abs','obl'],z:['lat'],c:[['h','Таз підкручений'],['b','Поперек рівний увесь час'],['a','Викочуйся лише доки тримаєш спину']],e:'Живіт провисає, поперек прогинається.',bad:{b:-13,p:[{h:[146,146],t:-50,f:[187,184],a:[98,164]},{h:[119,166],t:-76,f:[187,184],a:[32,178]}]}},
+'abwheel:1':{m:['abs'],z:['obl'],c:[['b','Поперек притиснутий до підлоги'],['f','Протилежні рука й нога'],['h','Таз не рухається']],e:'Поперек відривається від підлоги.',bad:{b:-10,p:[{h:[120,180],t:-90,f:[158,146],f2:[158,146],a:[76,134],a2:[76,134]},{h:[120,180],t:-90,f:[193,182],f2:[158,146],a:[76,134],a2:[30,172]}]}},
+'rot:0':{m:['rc'],z:['del'],c:[['el','Лікоть біля корпуса, кут 90°'],['a','Рухається лише передпліччя'],['s','Плече не піднімай']],e:'Лікоть відходить від корпуса, тягне все плече.'},
+'rot:1':{m:['rc'],z:['del'],c:[['el','Лікоть притиснутий до боку'],['a','Піднімай лише передпліччя'],['s','Вага дуже легка']],e:'Лікоть відривається, корпус перекочується.'},
+'wrist:0':{m:['fore'],z:[],c:[['el','Передпліччя лежить нерухомо'],['a','Рухається лише кисть']],e:'Передпліччя відривається від стегна.'}};
+// м'яз як веретено вздовж кістки p-q: частки a..b, зсув o, товщина w, n нормаль
+const lens=(p,q,n,a,b,o,w)=>{const at=(k,d)=>[(p[0]+(q[0]-p[0])*k+n[0]*d).toFixed(1),(p[1]+(q[1]-p[1])*k+n[1]*d).toFixed(1)],m=(a+b)/2;return `M${at(a,o)}Q${at(m,o+2*w)} ${at(b,o)}Q${at(m,o-2*w)} ${at(a,o)}Z`};
+const nor=(p,q,k)=>{const x=q[0]-p[0],y=q[1]-p[1],d=Math.hypot(x,y)||1;return[y/d*k,-x/d*k]};
+// один кадр: список [клас, контур]; u від 0 (початок) до 1 (кінець); T дані про м'язи; J точки тіла для підказок
+function pose(m,u,T,wrong){
+  const o=[];T=T||{m:[],z:[]};const cl=k=>T.m.includes(k)?'mus':T.z.includes(k)?'mus two':null,mu=(k,d)=>{const c=!wrong&&cl(k);if(c)o.push([c,d])};
+  if(m.top==='press'){const y=104+u*50;o.push(['cable',ln(14,y,120,y)],['gear',box(4,80,12,100)],['far',P3([90,72],[92+u*6,98+u*14],[118,y])],['arm',P3([150,72],[148-u*6,98+u*14],[122,y])],['trunk','M84 72a36 20 0 1 0 72 0a36 20 0 1 0-72 0']);
+    mu('obl','M88 62Q74 74 92 86Q88 74 88 62Z');mu('obl','M152 62Q166 74 148 86Q152 74 152 62Z');mu('abs','M100 86Q120 98 140 86Q120 90 100 86Z');
+    o.push(['gear2',ring(120,y,5)],['head',ring(120,66,13)],['hair',ring(120,50,6)]);o.J={near:1,a:[120,y,0,20],t:[156,72,20,-6],b:[88,64,-16,-16]};return o}
+  if(m.top==='rot'){const a=(150-u*125)*Math.PI/180,e=[158,100],h=[e[0]+40*Math.cos(a),e[1]+40*Math.sin(a)];o.push(['cable',ln(18,h[1],h[0],h[1])],['gear',box(8,74,12,90)],['far',P3([92,72],[86,90],[88,110])],['trunk','M84 72a36 20 0 1 0 72 0a36 20 0 1 0-72 0'],['arm',P3([150,72],e,h)]);
+    mu('rc','M126 58Q142 50 154 66Q142 66 126 58Z');mu('del',ring(153,72,7));o.push(['gear2',ring(h[0],h[1],5)],['head',ring(120,66,13)],['hair',ring(120,50,6)]);o.J={near:1,el:[...e,18,4],a:[...h,0,20],s:[150,64,14,-14]};return o}
+  if(m.top==='wrist'){const a=(48-u*82)*Math.PI/180,w=[140,96],h=[w[0]+34*Math.cos(a),w[1]+34*Math.sin(a)];o.push(['leg',ln(24,134,128,134)],['leg',ln(128,134,134,190)],['arm big',ln(30,100,140,96)],['arm big',ln(...w,...h)]);mu('fore',lens([30,100],[140,96],[0,-1],.05,.92,5,4));o.push(['gear',ring(h[0],h[1],15)],['gear2',ring(h[0],h[1],5)]);o.J={near:1,el:[44,100,0,-26],a:[...h,24,-10]};return o}
+  const R=wrong&&T.bad||{},A=(R.p||m.p)[0],B=(R.p||m.p)[1],g=k=>A[k]&&B[k]&&mix(A[k],B[k],u),h=g('h'),t=mix(A.t,B.t,u)*Math.PI/180,s=[h[0]+46*Math.sin(t),h[1]-46*Math.cos(t)],hd=[s[0]+21*Math.sin(t*.92),s[1]-21*Math.cos(t*.92)];
+  const K=m.k||-1,face=K===1?-1:1,f=g('f'),f2=g('f2'),a2=g('a2'),[kn]=ik(h,f,38,K);let[el,a]=ik(s,g('a'),25,m.e||1);if(m.el){el=m.el;a=g('a')}
+  const lying=Math.abs(mix(A.t,B.t,u))>60&&!m.low,toe=R.toe&&u>.02?mix([127,187],R.toe,u):m.toe||(f[1]>175||m.x?[f[0]+(K===1?6:12),f[1]+(lying&&f[1]<170?-6:3)]:[f[0]+9,f[1]+5]);
+  const fr=nor(s,h,face),bk=[-fr[0],-fr[1]],out=nor(h,kn,-K),inn=[-out[0],-out[1]],shin=nor(kn,f,K),bi=nor(s,el,m.e||1),tr=[-bi[0],-bi[1]],bend=(R.b||0)*(m.low||R.b<0||R.b>0?Math.max(.25,u):1),mid=[(h[0]+s[0])/2+bk[0]*bend*2,(h[1]+s[1])/2+bk[1]*bend*2];
+  if(m.c)o.push(['cable',ln(...m.c,...a)]);if(m.q==='band')o.push(['cable',ln(114,20,...f)]);
+  if(f2){const[k2,q2]=ik(h,f2,38,-1);o.push(['far leg',P3(h,k2,q2)])}
+  if(a2){const[e2,q2]=ik(s,a2,25,1);o.push(['far arm',P3(s,e2,q2)])}
+  if(m.q==='back')o.push(['gear',ring(s[0]+bk[0]*9,s[1]+bk[1]*9-3,15)],['gear2',ring(s[0]+bk[0]*9,s[1]+bk[1]*9-3,4)]);
+  o.push(['leg shin',ln(...kn,...f)],['leg',ln(...h,...kn)],['leg foot',ln(...f,...toe)]);
+  mu('quad',lens(h,kn,out,.1,.95,3.5,4));mu('ham',lens(h,kn,inn,.1,.92,3.5,4));mu('calf',lens(kn,f,shin,.02,.66,3,3.6));
+  o.push(['torso',`M${h}Q${mid.map(n=>n.toFixed(1))} ${s}`]);
+  mu('glu',ring(h[0]+bk[0]*6,h[1]+bk[1]*6,8.5));mu('glm',ring(...h,8));mu('hf',ring(h[0]+fr[0]*7,h[1]+fr[1]*7,4.5));
+  mu('ere',lens(h,s,bk,.14,.9,7,2.6));mu('lat',lens(h,s,bk,.28,.98,3.5,4.6));mu('trap',lens(h,s,bk,.66,1.16,7,3));mu('abs',lens(h,s,fr,.08,.66,7,2.8));mu('obl',lens(h,s,fr,.12,.6,m.x&&T.z.includes('glm')?0:1,4));mu('pec',lens(h,s,fr,.6,1.04,5.5,4.4));
+  o.push(['hair',ring(hd[0]+bk[0]*8+Math.sin(t)*4,hd[1]+bk[1]*8-Math.cos(t)*4,5)],['head',ring(hd[0],hd[1],10)]);
+  if(m.q==='bar')o.push(['gear',ring(a[0],a[1],15)],['gear2',ring(a[0],a[1],4)]);
+  if(m.q==='hip')o.push(['gear',ring(h[0]+fr[0]*17,h[1]+fr[1]*17,12)],['gear2',ring(h[0]+fr[0]*17,h[1]+fr[1]*17,4)]);
+  if(m.q==='hippad')o.push(['gear',box(h[0]-14,h[1]-23,28,10)]);
+  if(m.q==='wheel')o.push(['gear',ring(a[0],a[1],12)],['gear2',ring(a[0],a[1],4)]);
+  if(m.q==='yoke')o.push(['gear',box(s[0]-14,s[1]-14,28,9)]);
+  if(m.q==='plate')o.push(['gear',`M${f[0]-14} ${f[1]-22}L${f[0]+24} ${f[1]+16}`]);
+  if(m.q==='lever')o.push(['gear',ln(70,60,...a)]);
+  o.push(['arm',P3(s,el,a)]);
+  mu('bic',lens(s,el,bi,.12,.98,2,2.8));mu('tri',lens(s,el,tr,.1,.98,2,2.8));mu('fore',lens(el,a,bi,0,.9,0,3));mu('rc',ring(s[0]+bk[0]*2,s[1]+bk[1]*2,7));mu('del',ring(s[0],s[1],7));
+  if(m.q==='db')o.push(['gear',box(a[0]-11,a[1]-6,22,12)]);
+  if(m.q==='grip')o.push(['gear',ring(a[0],a[1],4)]);
+  const L=(p,n,d)=>[...p,n[0]*d,n[1]*d];
+  o.J={h:L(h,bk,24),b:L(mid,bk,25),s:L(s,[bk[0]*.8+fr[1]*face*.5,bk[1]*.8-fr[0]*face*.5],24),kn:L(kn,out,21),f:[f[0],f[1],f[0]>150?24:-22,f[1]>176?-4:4],el:L(el,tr,19),a:[a[0],a[1],21,a[1]<40?8:-14]};
+  return o}
+let playing=null,clk0=0,big=false,peek=null,wrong=false;
+const phase=(m,ms)=>{if(m.still)return[1,0];if(m.loop){const u=ms%7000/7000;return[u,Math.floor(u*4)]}if(m.hold){const t=ms%8200,E=x=>x*x*(3-2*x);return t<2200?[E(t/2200),0]:t<5600?[1,0]:t<7400?[1-E((t-5600)/1800),1]:[0,1]}const a=m.low?2200:1200,b=m.low?1200:2200,H=550,T=a+b+2*H,t=ms%T,E=x=>x*x*(3-2*x);return t<a?[E(t/a),0]:t<a+H?[1,0]:t<a+H+b?[1-E((t-a-H)/b),1]:[0,1]};
+// номери стоять осторонь тіла й розсуваються, щоб не накладатися
+const spread=(T,J)=>{const lim=c=>[Math.max(10,Math.min(230,c[0])),Math.max(3,Math.min((J.H||208)-18,c[1]))],Q=T.c.map(([k])=>J[k]),C=Q.map(([x,y,dx,dy])=>{const d=Math.hypot(dx,dy)||1,l=J.near?d:33;return lim([x+dx/d*l,y+dy/d*l])});
+  for(let n=0;n<14;n++)for(let i=0;i<C.length;i++)for(let j=0;j<i;j++){let x=C[i][0]-C[j][0],y=C[i][1]-C[j][1];const d=Math.hypot(x,y);if(d>=21)continue;if(d<.5){x=1;y=0}const g=(21-d)/2,e=d<.5?1:d;C[i]=lim([C[i][0]+x/e*g,C[i][1]+y/e*g]);C[j]=lim([C[j][0]-x/e*g,C[j][1]-y/e*g])}
+  return C.map((c,i)=>[ln(Q[i][0],Q[i][1],...c.map(v=>v.toFixed(1))),`translate(${c.map(v=>v.toFixed(1))})`])};
+const pins=(T,J)=>spread(T,J).map(([d,t],i)=>`<g><path class="lead" d="${d}"/><g transform="${t}"><circle r="9"/><text y="4.4">${i+1}</text></g></g>`).join('');
+// лежачі вправи отримують широкий кадр, стоячі високий
+const FLAT=/^(bench:[012]|hip|bss:2|stepup:3|warm:(A2|B1|C0|C2)|crunch:0|abwheel|rot:1|mob:[23]|squat:2|wrist)/,SH=(k,mode)=>mode===1?208:mode===2?(FLAT.test(k)?176:236):FLAT.test(k)?216:304;
+const SHORT={quad:'Квадрицепс',glu:'Сідниці',ham:'Зад стегна',calf:'Литки',ere:'Розгиначі спини',abs:'Прес',obl:'Косі живота',lat:'Найширші',pec:'Груди',trap:'Верх спини',del:'Плечі',rdel:'Задні плечі',bic:'Біцепс',tri:'Трицепс',fore:'Передпліччя',hf:'Згиначі стегна',glm:'Бокові сідниці',rc:'Манжета плеча',addu:'Внутрішнє стегно',flex:'Згиначі пальців'};
+// підписи м'язів: стоять біля країв кадру й не накладаються
+const tags=(T,J)=>{const L=[];for(const k in J.ms||{}){const[x,y,v]=J.ms[k],n=GI[k];if(v&&x>0&&x<1&&y>0&&y<1)L.push({n,x:x*240,y:y*J.H-8,m:T.m.includes(n)||n==='rdel'&&T.m.includes('del')})}if(!L.some(t=>t.m))for(const n of T.m){const q=(J.ms||{})[GI.indexOf(n)];if(q&&q[0]>0&&q[0]<1&&q[1]>0&&q[1]<1)L.push({n,x:q[0]*240,y:q[1]*J.H-8,m:true})}L.sort((a,b)=>b.m-a.m);const U=L.slice(0,4),out=[];for(const sd of[0,1]){const S=U.filter(t=>(t.x>=120?1:0)===sd).sort((a,b)=>a.y-b.y);let y=-99;for(const t of S){y=Math.max(y+22,Math.min(J.H-26,Math.max(8,t.y-10)));out.push({...t,sd,ty:y})}}
+  return out.map(t=>{const w=SHORT[t.n].length*5.9+16,x=t.sd?236-w:4;return `<g class="tag ${t.m?'':'two'}"><path class="lead" d="M${(t.sd?x:x+w).toFixed(1)} ${t.ty.toFixed(1)}L${t.x.toFixed(1)} ${t.y.toFixed(1)}"/><circle class="pt" cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="2.6"/><rect x="${x.toFixed(1)}" y="${(t.ty-9).toFixed(1)}" width="${w.toFixed(1)}" height="18" rx="9"/><text x="${(x+w/2).toFixed(1)}" y="${(t.ty+3.6).toFixed(1)}">${SHORT[t.n]}</text></g>`}).join('')};
+let glow=.5,face3=false;
+// 3D-тіло: canvas один на сторінку, його підставляємо в сцену, що зараз на екрані
+MOVE['stepup:3']=MOVE['bss:2'];TECH['stepup:3']=TECH['bss:2'];for(const[a,b]of[['curl:0','rdl:2'],['curl:1','rdl:1']]){MOVE[a]=MOVE[b];TECH[a]=TECH[b]}
+// той самий рух в іншій вправі: спільні 3D й техніка
+const CK=k=>({'curl:0':'rdl:2','curl:1':'rdl:1'})[k]||k;
+const GI=['','quad','glu','ham','calf','ere','abs','obl','lat','pec','trap','del','bic','tri','fore','hf','glm','rc','rdel','addu','flex'];
+let yaw=null,yawK=null,last3='',B3=window.Body3D;
+const musOf=(k,T)=>{const o={},put=(a,v)=>a.forEach(x=>{o[GI.indexOf(x==='del'&&/^(row|rot)/.test(k)?'rdel':x)]=v});put(T.z,2);put(T.m,1);return o};
+const tip3=()=>B3&&B3.ready&&B3.state==='ok'?'Повертай тіло пальцем ліворуч і праворуч.':!B3||B3.state==='no'?(B3?.why==='net'?'Не вдалося завантажити 3D, показую просту фігурку. <button data-a="retry3">Спробувати ще</button>':'3D на цьому пристрої недоступне, показую просту фігурку.'):B3.state==='lost'?'3D призупинилося, відновлюю…':'Завантажую 3D-тіло…';
+const start3=()=>{if(B3&&B3.state==='idle')B3.load().then(()=>{last3='';const e=$('tip3');if(e)e.innerHTML=tip3()})};
+function draw3(k,m,T,u,i){
+  const sc=$('scene'),v=$('demo');if(!B3?.ready||!sc)return null;if(B3.state!=='ok'){if(sc.classList.contains('on3')){sc.classList.remove('on3');B3.canvas.remove();const e=$('tip3');if(e)e.innerHTML=tip3()}return null}
+  if(B3.canvas.parentNode!==sc){sc.prepend(B3.canvas);sc.classList.add('on3');last3='';const e=$('tip3');if(e)e.innerHTML=tip3()}
+  const mode=+v.dataset.m||0,H=SH(k,mode),ids=T.m.map(x=>GI.indexOf(x));if(yawK!==k){yawK=k;yaw=B3.yaw(k)}if(face3){face3=false;yaw=B3.face(k,m,u,ids)}
+  const want=m.still?.7:m.loop?.6:m.hold?(u>.95?1:.4):i===(m.low?1:0)?1:.3;glow+=(want-glow)*(playing?.14:1);
+  const w=sc.clientWidth,h=Math.round(w*H/240),wr=!!v.dataset.w,fo=sc.closest('.big')?focus3:'',lab=!wr&&(mode===2||fo==='m'),sig=[k,u.toFixed(4),yaw,w,h,wr,fo,mode,glow.toFixed(2)].join();if(sig===last3)return false;last3=sig;
+  const J=B3.frame(k,m,u,{w,h,dpr:Math.min(devicePixelRatio||1,2),yaw,mus:wr?{}:musOf(k,T),bad:wr&&T.bad,pulse:glow,focus:fo,main:ids});if(!J)return null;J.H=H;$('pins').style.display=fo||mode===2?'none':'';$('tags').innerHTML=lab?tags(T,J):'';
+  document.querySelectorAll('[data-a=yaw]').forEach(b=>{const p=String(Math.abs(yaw-b.dataset.v)<.06);if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p)});
+  const o={H};for(const n in J){if(n==='ms'||n==='H')continue;const[a,b]=J[n];o[n]=[a[0]*240,a[1]*H-8,(b[0]-a[0])*240,(b[1]-a[1])*H]}return o}
+const PARTS=[['set','Підготовка місця'],['hand','Руки й хват'],['foot','Ноги й стопи'],['body','Корпус і голова'],['go','Рух крок за кроком'],['br','Дихання'],['feel','Де має відчуватися'],['fix','Якщо щось не так'],['safe','Безпека']];
+const howto=k=>{const h=window.HOWTO?.[CK(k)];if(!h)return '<p>Опис не завантажився. Відкрий застосунок ще раз.</p>';return `<div class="how"><div class="jump" role="group" aria-label="Перейти до">${[['hand','Руки'],['foot','Стопи'],['go','Рух'],['fix','Помилки'],['safe','Безпека']].map(([p,t])=>`<button data-a="jump" data-v="${p}">${t}</button>`).join('')}</div>${PARTS.map(([p,t])=>`<h4 data-p="${p}">${t}</h4>`+(p==='fix'?`<dl>${h.fix.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:h[p].length>1?`<${p==='go'?'ol':'ul'}>${h[p].map(x=>`<li>${x}</li>`).join('')}</${p==='go'?'ol':'ul'}>`:`<p>${h[p][0]}</p>`)).join('')}</div>`};
+let focus3='';
+const demo=(key,small)=>{if(small&&wpk)return '';key=CK(key);const mode=small||0,vh=SH(key,mode),m=MOVE[key],T=TECH[key];if(!m)return '';start3();if(playing==null)playing=!calm();const w=!small&&wrong&&!!T.bad,[u,i]=phase(m,playing?performance.now():clk0),F=pose(m,u,T,w),nm=a=>a.map(k=>MUS[k]).join(', ');
+  return `<div class="demo ${small===1?'':small?'hero':'big'}"><${small?'button':'div'} class="scene ${w?'wrong':''}" id="scene" style="aspect-ratio:240/${vh}" ${small?'data-a="grow" aria-label="Показати техніку й м’язи"':'tabindex="0" role="group" aria-label="3D-модель вправи. Повертай пальцем або стрілками"'}><svg id="demo" data-k="${key}" data-w="${w?1:''}" data-m="${mode}" viewBox="0 -8 240 ${vh}" aria-hidden="true">${m.top?'':'<path class="floor" d="M8 192H232"/>'}${(m.x||[]).map(d=>`<path class="${d.includes('h')?'gear soft':'gear thin'}" d="${d}"/>`).join('')}<g id="fig">${F.map(([c,d])=>`<path class="${c}" d="${d}"/>`).join('')}</g><g id="pins">${small||w?'':pins(T,F.J)}</g><g id="tags"></g></svg></${small?'button':'div'}>${small===2?`<div class="cap"><b id="say">${m.w[i]}</b><button data-a="grow">Збільшити</button></div>`:''}${small?'':`<div class="views" role="group" aria-label="Ракурс">${[['Збоку',0],['Спереду',1.35],['Ззаду',-1.35]].map(([t,v])=>`<button data-a="yaw" data-v="${v}">${t}</button>`).join('')}<button data-a="shrink">Згорнути</button></div><div class="views v3" role="group" aria-label="Наближення">${[['Усе тіло',''],['М’язи','m'],['Руки','a'],['Стопи','f']].map(([t,v])=>`<button data-a="zoom" data-v="${v}" aria-pressed="${focus3===v}">${t}</button>`).join('')}</div><p class="s" id="tip3">${tip3()}</p><div class="cap"><b id="say">${m.w[i]}</b><button data-a="play" id="play">${playing?'Пауза':'Відтворити'}</button></div>
+  ${T.bad?`<div class="two2" role="group" aria-label="Що показати"><button data-a="form" data-v="" aria-pressed="${!w}">Правильно</button><button data-a="form" data-v="1" aria-pressed="${w}">Помилка</button></div>`:''}
+  ${w?`<p class="err">${T.e}</p>`:`<ol class="cues">${T.c.map(([,t])=>`<li>${t}</li>`).join('')}</ol>${T.bad?'':`<p><b>Уникай:</b> ${T.e.charAt(0).toLowerCase()+T.e.slice(1)}</p>`}
+  <p class="mz"><i class="dot"></i><span><b>${T.l?T.l[0]:'Працюють найбільше'}:</b> ${nm(T.m)}</span></p>${T.z.length?`<p class="mz"><i class="dot two"></i><span><b>${T.l?T.l[1]:'Допомагають'}:</b> ${nm(T.z)}</span></p>`:''}${m.top&&m.top!=='wrist'?'<p class="s only2">Вид згори, м’язи показано як у розрізі.</p>':''}`}`}</div>`};
+let lastF=0;const frame=n=>{requestAnimationFrame(frame);if(n-lastF<30)return;lastF=n;const v=$('demo');if(!v||(!playing&&!B3?.ready))return;const k=v.dataset.k,m=MOVE[k],T=TECH[k],[u,i]=phase(m,playing?n:clk0),F={};let J3=null;
+  try{J3=draw3(k,m,T,u,i)}catch(e){B3=null;$('scene')?.classList.remove('on3');console.error(e)}
+  if(J3===false)return;if(J3)F.J=J3;else{if(!playing)return;const P=$('fig').children,G=pose(m,u,T,!!v.dataset.w);F.J=G.J;G.forEach(([,d],j)=>P[j]?.setAttribute('d',d))}
+  if($('pins').firstChild)spread(T,F.J).forEach(([d,t],j)=>{const e=$('pins').children[j].children;e[0].setAttribute('d',d);e[1].setAttribute('transform',t)});
+  const y=$('say');if(y&&y.textContent!==m.w[i])y.textContent=m.w[i]};
+requestAnimationFrame(frame);
+
+/* ---------- вигляд ---------- */
+const MK='zal.mob',mobSave=()=>{try{localStorage.setItem(MK,JSON.stringify({d:iso(Date.now()),m:mobDone}))}catch{}},mobLoad=()=>{try{const x=JSON.parse(localStorage.getItem(MK));return x&&x.d===iso(Date.now())?x.m:{}}catch{return{}}};
+let view='gym',pick=null,lift=null,err=null,mobDone={},cur=null;
+const target2=(e,g)=>`${g.n}×${g.lo===g.hi?g.lo:g.lo+'–'+g.hi}`;
+const IC={ok:'M4 12.5l5.5 5.5L20 6.5',plus:'M12 5v14M5 12h14',minus:'M5 12h14'},ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+// Зачіпки: у кожного типу заняття своя форма й колір, світло завжди згори зліва
+const HOLD={A:'M-38 6C-42-20-20-36 6-34C32-32 44-12 38 10C34 32 8 36-10 32C-26 30-36 22-38 6Z',B:'M-37-6C-35-30-14-35 2-29C15-25 22-34 34-22C46-8 37 20 18 29C0 37-20 35-31 23C-38 14-38 4-37-6Z',C:'M-7-36C8-42 19-31 27-14C34 1 46 13 35 28C23 40-20 39-34 29C-46 18-35 2-29-12C-23-26-18-33-7-36Z',boulder:'M-41 0C-41-24-22-36 2-36C27-36 42-20 41 2C39 25 22 36-2 36C-26 36-41 22-41 0Z',mob:'M-30-20C-14-38 18-38 32-20C44-4 40 20 22 28C8 34 2 25-10 30C-28 38-42 22-40 4C-39-6-36-13-30-20Z'};
+const hold=(q,id,rot)=>{const c=`var(--h${HOLD[q]?q:'C'})`,p=HOLD[q]||HOLD.C;return `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="-13" cy="-17" r="62" gradientTransform="rotate(${-rot})"><stop offset="0" style="stop-color:color-mix(in srgb,${c} 55%,#fff)"/><stop offset=".45" style="stop-color:${c}"/><stop offset="1" style="stop-color:color-mix(in srgb,${c} 76%,#8a5a78)"/></radialGradient></defs><g fill="var(--plum)"><path d="${p}" transform="translate(5 9) rotate(${rot})" opacity=".1"/><path d="${p}" transform="translate(3 5) rotate(${rot})" opacity=".13"/></g><path d="${p}" transform="rotate(${rot})" fill="url(#${id})"/><path d="M-24-13C-20-21-13-25-5-26" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>`};
+function wall(){
+  const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7),ti=(now.getDay()+6)%7,y=[222,158,196,124,176,112,94],L={A:'A',B:'B',C:'C',boulder:'Б',mob:'М'};
+  const ses=all();let g='<g fill="var(--on)" fill-opacity=".13">',cnt=0;
+  for(let r=0;r<5;r++)for(let c=0;c<7;c++)g+=`<circle cx="${50+c*100}" cy="${32+r*54}" r="3.5"/>`;
+  g+='</g><rect x="14" y="284" width="672" height="56" rx="24" fill="var(--mat)"/>';
+  const X=i=>50+i*100,path=y.map((v,i)=>i?`C${X(i)-50} ${y[i-1]} ${X(i)-50} ${v} ${X(i)} ${v}`:`M${X(0)} ${v}`).join('');
+  g+=`<path d="${path}" fill="none" stroke="var(--chalk)" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>`;
+  ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].forEach((d,i)=>{const a=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i).getTime(),b=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i+1).getTime(),t=ses.filter(s=>s.at>=a&&s.at<b),s=t.slice(0,2).reverse(),x=X(i);cnt+=t.length;
+    if(!s.length)g+=i===ti?`<circle cx="${x}" cy="${y[i]}" r="27" fill="var(--wall)" stroke="var(--on)" stroke-width="4.5" stroke-dasharray="11 10.2" stroke-linecap="round"/>`:`<circle cx="${x+2}" cy="${y[i]+4}" r="15" fill="var(--plum)" fill-opacity=".14"/><circle cx="${x}" cy="${y[i]}" r="15" fill="var(--chalk)"/><circle cx="${x}" cy="${y[i]}" r="4" fill="var(--wall)"/>`;
+    s.forEach((q,j)=>{const yy=y[i]-(s.length>1?(j?48:-28):0),sc=s.length>1?.94:1.22;g+=`<g transform="translate(${x} ${yy}) scale(${sc})">${hold(q.day,'g'+i+j,[-8,12,-14,9,-11,14,-6][i])}<text y="12" font-size="34" fill="var(--plum)">${L[q.day]||''}</text></g>`});
+    g+=(i===ti?`<rect x="${x-32}" y="291" width="64" height="42" rx="18" fill="var(--on)"/>`:'')+`<text x="${x}" y="322" font-size="28" fill="${i===ti?'var(--mat)':'var(--on)'}">${d}</text>`});
+  $('wall').setAttribute('viewBox','0 0 700 350');$('wall').setAttribute('aria-label','Тренування цього тижня');$('wall').innerHTML=g;return cnt}
+// Траса тренування: одна зачіпка на вправу
+function route(d){
+  const n=d.ex.length,Y=[138,84,118,62,100,46],X=i=>64+i*572/(n-1),c=open_(d);let g='';
+  g+=`<path d="${d.ex.map((_,i)=>i?`C${(X(i)+X(i-1))/2} ${Y[(i-1)%6]} ${(X(i)+X(i-1))/2} ${Y[i%6]} ${X(i)} ${Y[i%6]}`:`M${X(0)} ${Y[0]}`).join('')}" fill="none" stroke="var(--chalk)" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>`;
+  d.ex.forEach((x,i)=>{const k=x.sets.filter(q=>q.ok).length,all=k===x.sets.length,y=Y[i%6];
+    g+=`<g data-a="open" data-v="${i}" transform="translate(${X(i)} ${y})"><circle r="54" fill="transparent"/>${i===c?`<circle r="${k?50:32}" fill="none" stroke="var(--on)" stroke-width="4.5" stroke-dasharray="11 10" stroke-linecap="round"/>`:''}<g id="h${i}">${k?`<g transform="scale(${all?1.02:.78})">${hold(d.day,'e'+i,[-8,12,-14,9,-11,14][i%6])}${all?`<path d="M-13 1l9 9L14-10" fill="none" stroke="var(--plum)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:`<text y="13" font-size="40" fill="var(--plum)">${k}</text>`}</g>`:`<circle cx="2" cy="4" r="17" fill="var(--plum)" fill-opacity=".14"/><circle r="17" fill="var(--chalk)"/><circle r="4.5" fill="var(--wall)"/>`}</g></g>`});
+  const w=$('wall');w.setAttribute('viewBox','0 0 700 200');w.setAttribute('aria-label',count(d));w.innerHTML=g}
+const open_=d=>{if(cur!=null&&d.ex[cur])return cur;const i=d.ex.findIndex(x=>x.sets.some(q=>!q.ok));return i<0?0:i};
+const refresh=d=>{route(d);if(!d.edit)$('sub').textContent=count(d)};
+// Пружина у стилі Motion: згасні коливання, записані як CSS linear()
+const SPR='linear('+Array.from({length:31},(_,i)=>{const t=i/30;return (1-Math.exp(-6.5*t)*(Math.cos(11*t)+.59*Math.sin(11*t))).toFixed(3)}).join(',')+')';
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const spring=(e,kf,ms=520)=>{if(!e||calm())return;try{e.animate(kf,{duration:ms,easing:SPR})}catch{e.animate?.(kf,{duration:ms*.6,easing:'ease-out'})}};
+const pop=e=>spring(e,[{transform:'scale(.7)'},{transform:'scale(1)'}]);
+function dust(e){if(!e||calm()||!e.animate)return;const b=e.getBoundingClientRect();for(let i=0;i<9;i++){const p=document.createElement('span'),a=i/9*6.283,l=34+i%3*9;p.className='dust';p.style.left=b.left+b.width/2-3+'px';p.style.top=b.top+b.height/2-3+'px';document.body.append(p);p.animate([{transform:'scale(1)',opacity:.9},{transform:`translate(${Math.cos(a)*l}px,${Math.sin(a)*l}px) scale(.3)`,opacity:0}],{duration:460,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
+function render(){
+  stale=false;const d=S.docs.draft,in_=view==='gym'&&d,c=in_?0:wall();if(in_){cur=open_(d);route(d)}
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===(view==='plan'?'gym':view)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('title').textContent=in_?`${d.day}. ${DAYS[d.day].name}`:view==='mob'?'Мобільність':view==='log'?'Прогрес':chk?'Як ти сьогодні?':view==='plan'?'Усі тренування':'Мій тиждень';
+  $('sub').textContent=in_?(d.edit?(d.add?'Новий запис за ':'Зміна запису за ')+date(d.at):count(d)):chk?'Три дотики, щоб підібрати навантаження':view==='mob'?'10–15 хвилин у вільний день, без болю':c?`Цього тижня: ${c} ${plural(c,'заняття','заняття','занять')}`:'Стінка поки порожня. Почни з першої зачіпки.';
+  $('app').innerHTML=view==='mob'?mob():view==='log'?log():d&&view!=='plan'?work(d):home();
+  if(view==='log')chart()}
+const FEEL=['Легко','Нормально','Важко'],sets=e=>e.sets.map(q=>q.w?f(q.w)+' кг × '+ +q.r:'× '+ +q.r).join(', ');
+const count=d=>{const a=d.ex.flatMap(x=>x.sets);return `Записано ${a.filter(s=>s.ok).length} з ${a.length} підходів`};
+const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// дата з поля; час доби лишається, майбутнє не приймається
+const onDate=(v,t)=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');if(!m||v>iso(Date.now()))return null;const o=new Date(t),n=new Date(+m[1],m[2]-1,+m[3],o.getHours(),o.getMinutes(),o.getSeconds()).getTime();return Math.min(n,Date.now())};
+const date=t=>new Date(t).toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+let chk=null;
+const ASK=[['e','Сон і сили сьогодні',['Мало','Нормально','Багато']],['m','М’язи болять?',['Сильно','Трохи','Ні']],['j','Суглоби й сухожилля',['Є біль','Щось відчуваю','Спокійні']]];
+const RDY={s:['сон поганий','сон нормальний','сон добрий'],e:['сил мало','сил нормально','сил багато'],m:['м’язи дуже боліли','м’язи трохи боліли','м’язи не боліли'],j:['біль у суглобах','щось у суглобах','суглоби спокійні']};
+function check(){const a=chk.a,done=ASK.every(([k])=>a[k]!=null),bad=ASK.filter(([k])=>a[k]==='0').length,lv=bad>1||a.j==='0'?2:bad||a.j==='1'?1:0,b=(l,t,c)=>`<button ${c?'class="go"':''} data-a="start" data-v="${chk.day}" data-load="${l}">${t}</button>`;
+  return `<p class="s">Зупинись на мить, зроби повільний видих і відповідай перше, що відчуваєш.</p>${ASK.map(([k,t,o])=>`<div class="q"><b id="q${k}">${t}</b><div class="feel" role="group" aria-labelledby="q${k}">${o.map((x,n)=>`<button data-a="ans" data-k="${k}" data-v="${n}" aria-pressed="${a[k]===String(n)}">${x}</button>`).join('')}</div></div>`).join('')}
+  <div aria-live="polite">${!done?'':`<div class="note"><b>${['Тренуйся за планом','Без додавання ваги','Сьогодні краще легше'][lv]}</b><span>${!gyms().length?['Тіло готове. Почни з легких ваг.','Почни легко, без поспіху.','Почни зовсім легко й лишай 3–4 повтори в запасі. Підходів буде менше.'][lv]:['Тіло готове. Ваги будуть за планом.','Лишай минулі ваги. Решта за планом.','Ваги трохи менші або ті самі, але з більшим запасом. У вправах на 3–4 підходи одним менше. На майбутні ваги це не вплине.'][lv]}</span>${a.j==='0'?'<span>Пропусти або заміни вправи, де біль у суглобі посилюється. Різкий біль, набряк чи оніміння: сьогодні не тренуйся й покажи лікарю чи фізіотерапевту.</span>':''}</div>`}</div>
+  ${done?`<div class="stack">${b(lv,['Почати за планом','Почати без додавання','Почати легше'][lv],1)}${a.j==='0'?b(1,'Почати без додавання'):lv?b(0,'Усе одно за планом'):b(2,'Хочу легше')}</div>`:`<div class="stack">${b(0,'Пропустити й почати')}</div>`}<button class="quiet" data-a="unchk">Назад</button>`}
+function home(){
+  if(chk)return check();
+  const D=S.docs.draft,p=pick||(D?'ABC'.replace(D.day,'')[0]:nextDay()),st=starter(),dl=deload(),empty=D&&!D.edit&&!D.ex.some(x=>x.sets.some(q=>q.ok));
+  return (needDeload()?`<div class="note"><b>Час на легкий тиждень</b><span>Ти тренуєшся вже понад 5 тижнів. Зроби половину підходів із тими самими вагами.</span><button data-a="deload">Почати легкий тиждень</button></div>`:'')+
+  (D?`<button class="go" data-a="view" data-v="gym">Повернутися до тренування ${D.day}</button>`:'')+`<h2>${D?'Склад тренувань':pick&&pick!==nextDay()?'Обране тренування':'Наступне тренування'}</h2><div class="seg">${'ABC'.split('').map(x=>`<button data-a="pick" data-v="${x}" aria-pressed="${x===p}"><b><svg viewBox="-48 -44 100 94" aria-hidden="true">${hold(x,'p'+x,-8)}</svg><span>${x}</span></b>${DAYS[x].name}</button>`).join('')}</div>
+  ${D?(empty&&p!==D.day?`<button data-a="ask" data-v="${p}">Почати ${p} замість ${D.day}</button>`:''):`<button class="go" data-a="ask" data-v="${p}" ${ready?'':'disabled'}>${ready?'Почати й записувати: '+p:'Завантажую записи…'}</button>`}<p class="s">Близько ${DAYS[p].min} хв. Парами: ${PAIRS[p].map(q=>q.map((k,n)=>{const e=DAYS[p].ex.find(z=>z.k===k),t=e.v[lastV(p,e)][0];return n?t[0].toLowerCase()+t.slice(1):t}).join(' + ')).join('; ')}.</p><p class="s">Натисни на вправу в списку, щоб побачити техніку й м’язи.</p>
+  ${D?'':`<details class="box" ${gyms().length<3?'open':''}><summary>Прийшла в зал: що робити</summary><ol class="how5"><li><b>Натисни «Почати»</b> і дай відповідь на три запитання про сон, м’язи й суглоби.</li><li><b>Розминка, 5–6 хв.</b> Килимок, без ваги. Натискай на назву, щоб побачити рух.</li><li><b>Важка вправа.</b> Спершу 2–3 легкі розминочні підходи, потім робочі. Після кожного став галочку, таймер відпочинку ввімкнеться сам.</li><li><b>Далі вправи парами.</b> Підхід однієї, хвилина відпочинку, підхід другої. Застосунок підкаже, що тепер. Зайняте обладнання: обери заміну, вільну вагу або тренажер.</li><li><b>Наприкінці</b> натисни «Завершити тренування». Усе разом близько ${DAYS[p].min} хв.</li></ol><p class="s" style="padding-bottom:14px">Угорі тренування завжди є рядок «Зараз»: він підказує наступний крок.</p></details>`}
+  <ul class="list box">${LIST(p).map(e=>`<li><button class="pk" data-a="peek" data-v="${e.k}:${lastV(p,e)}" aria-expanded="${peek===e.k+':'+lastV(p,e)}">${e.v[lastV(p,e)][0]}</button><span>${target2(e,target(e,st,dl,midway(),lastV(p,e)))}</span></li>${peek===e.k+':'+lastV(p,e)?`<li class="full">${demo(peek)}<details class="box2"><summary>Детальна техніка</summary>${howto(peek)}</details></li>`:''}`).join('')}</ul>
+  <details class="box"><summary>Як читати програму</summary><div class="stack"><p><b>4×4–6</b> означає 4 підходи по 4–6 повторів. <b>На ногу, на бік:</b> стільки повторів кожною стороною, це один підхід.</p><p><b>Повтори в запасі:</b> скільки ще повторів ти змогла б зробити з гарною технікою. Запас 2 означає: зупинилась, хоча могла ще двічі.</p><p><b>Розігрів:</b> легші підходи перед важкою вправою. Їх не записуй.</p><p><b>Вага штанги</b> рахується разом із грифом, гантелей: одна гантель.</p><span></span></div></details>
+  <details class="box"><summary>Звідки дані про м’язи й техніку</summary><div class="stack"><p>М’язи визначено за оглядами досліджень із вимірюванням активності м’язів, техніку за посібниками для тренерів. Детальний опис доповнено загальною тренерською практикою. Для «мертвого жука», жиму Паллофа й розгинань зап’ястя прямих даних мало, там м’язи вказано за анатомією руху. Активність м’язів у різних людей відрізняється.</p><p>3D-тіло: BodyParts3D, © The Database Center for Life Science, ліцензія CC BY 4.0. Модель чоловіча. Її спрощено й анімовано для цього застосунку, а найширші м’язи спини та прямий м’яз живота домодельовано, бо в оригіналі їх немає. Біля суглобів під час руху форма м’язів приблизна.</p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D: ліцензія</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Умови CC BY 4.0</a>${[['Присідання: огляд','https://dialnet.unirioja.es/descarga/articulo/8406702.pdf'],['Техніка присідання','https://pmc.ncbi.nlm.nih.gov/articles/PMC4262933'],['Жим лежачи: огляд','https://pmc.ncbi.nlm.nih.gov/articles/PMC5295722'],['Жим лежачи й плечі','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11224528/'],['Румунська тяга: огляд','https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193'],['Техніка румунської тяги, NSCA','https://www.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/'],['Сідничний місток: огляд','https://pmc.ncbi.nlm.nih.gov/articles/PMC6544005'],['Сідниці у вправах: огляд','https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033'],['Тяги для спини','https://pmc.ncbi.nlm.nih.gov/articles/PMC449729'],['Жим над головою','https://pubmed.ncbi.nlm.nih.gov/23096062/'],['Вправи на прес','https://pubmed.ncbi.nlm.nih.gov/16649890/'],['Литки','https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835'],['Ротація плеча','https://pubmed.ncbi.nlm.nih.gov/15296366/']].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}<span></span></div></details>
+  <details class="box"><summary>Як розкласти тиждень</summary><ul class="list">${[['Понеділок','C'],['Вівторок','болдеринг'],['Середа','A'],['Четвер','відпочинок'],['П’ятниця','B'],['Субота','відпочинок або мобільність'],['Неділя','болдеринг']].map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul><p class="s" style="padding-bottom:14px">Дні можна зсувати. Головне: між тренуваннями в залі хоча б день, а після B день без болдерингу. Пропустила тренування: просто зроби наступне за чергою.</p></details>
+  <div class="row"><button class="grow" data-a="add" data-v="boulder">Болдеринг сьогодні</button><button class="grow" data-a="view" data-v="mob">Мобільність, 10 хв</button></div>
+  <details class="box"><summary>Записати за інший день</summary><div class="stack"><label for="bdate">Дата<input type="date" id="bdate" value="${iso(Date.now()-DAY)}" max="${iso(Date.now())}"></label><label for="bkind">Що було<select id="bkind"><option value="boulder">Болдеринг</option><option value="mob">Мобільність</option>${'ABC'.split('').map(x=>`<option value="${x}">Тренування ${x}: ${DAYS[x].name}</option>`).join('')}</select></label><p class="err" id="berr" role="alert"></p><button data-a="back">Записати</button><span></span></div></details>
+  <p class="s">Гострий біль: зупинись і покажи лікарю чи фізіотерапевту.</p>
+  <details class="box"><summary>Режим навантаження</summary><div class="stack">
+  <p>${dl?'Зараз легкий тиждень: половина підходів.':st?'Перші 3 тренування підбираємо ваги: важкі вправи по 8 повторів із запасом 3. '+(cfg().mode==='start'?'Його ввімкнено вручну, повну програму вмикаєш теж ти.':'Далі 6 перехідних тренувань, потім повна програма.'):midway()?'Зараз перехід: важкі вправи 3 підходи по 6–8, лишай 2–3 повтори в запасі. Повна програма ввімкнеться після 9 тренувань.':'Зараз повна силова програма: лишай 1–2 повтори в запасі.'}</p><p class="s">У легкий тиждень лазь теж удвічі менше.</p>
+  <div class="row"><button class="grow" data-a="mode">${st?'Перейти на повну програму':'Повернути стартовий режим'}</button><button class="grow" data-a="${dl?'undeload':'deload'}">${dl?'Завершити легкий тиждень':'Легкий тиждень'}</button></div><span></span></div></details><p class="s" id="status">${esc(status)}</p>`}
+let ask=null;
+function ending(d){const a=d.ex.flatMap(x=>x.sets),k=a.filter(s=>s.ok).length,n=a.length-k,P=x=>plural(x,'підхід','підходи','підходів');
+  if(ask==='finish')return `<div class="note" role="alert"><b>Без позначки: ${n} ${P(n)}</b><span>Вони не збережуться. Із позначкою, які збережемо: ${k}.</span><button class="go" data-a="finish" data-v="yes">Завершити</button><button data-a="unask">Повернутися</button></div>`;
+  if(ask==='cancel')return `<div class="note" role="alert"><b>Скасувати тренування?</b><span>Записані підходи не збережуться: ${k}.</span><button data-a="cancel" data-v="yes">Так, скасувати</button><button class="go" data-a="unask">Повернутися до запису</button></div>`;
+  return `<p class="err" id="ferr" role="alert"></p><button class="go" data-a="finish">${d.add?'Зберегти запис':d.edit?'Зберегти зміни':'Завершити тренування'}</button><button class="quiet" data-a="cancel">${d.add?'Не додавати':d.edit?'Не змінювати':'Скасувати тренування'}</button>`}
+const asking=v=>{ask=v;$('end').innerHTML=ending(S.docs.draft);if(v)$('end').scrollIntoView({block:'center'})};
+const wcount=d=>d.edit?'':` ${d.warm.slice(0,DAYS[d.day].warm.length).filter(Boolean).length} з ${DAYS[d.day].warm.length}`;
+// розминка: рухи з 3D
+let wpk=null,wopen=false;
+const warmBox=d=>{const D=DAYS[d.day];return `<details class="box" id="wbox" ${wopen||wpk?'open':''}><summary><span>Крок 1. Розминка, 5–6 хв<span class="s" id="wcount">${wcount(d)}</span></span></summary><p class="s">Натисни на назву, щоб побачити рух і м’язи.</p>${D.warm.map((t,i)=>{const K=d.day+i,k='warm:'+(K==='A3'?'C2':K),on=wpk===k,sec=WSEC[K];return `<div class="mrow" ${i&&i!==6?'style="border-top:1px solid var(--line)"':''}><label class="chk"><input type="checkbox" id="w${i}" data-warm="${i}" aria-label="Зроблено: ${t}" ${d.warm[i]?'checked':''}></label><button class="pk" data-a="wpeek" data-v="${k}" aria-expanded="${on}">${t}</button>${sec?`<button data-a="time" data-v="${sec}" aria-label="Таймер: ${t}">${sec} с</button>`:''}</div>${on?`<p class="s wh wi">${D.wh[i]}</p>`:''}${on?`<div class="mfull">${demo(k)}</div>`:''}`}).join('')}<p class="s wi" style="padding:10px 0 14px">Крок 2 чекає в картках важких вправ: легкі розминочні підходи перед робочими.</p></details>`};
+function work(d){return nowBar(d)+(d.edit?'':`<button class="all3" data-a="view" data-v="plan">Подивитися інші тренування: ${'ABC'.replace(d.day,'').split('').join(' і ')}</button>`)+`${warmBox(d)}
+  ${d.ready?.j==='0'&&!d.edit?'<div class="note"><b>Сьогодні є біль у суглобі</b><span>Пропусти або заміни вправи, де він посилюється. Ваги сьогодні не додаємо.</span></div>':''}<p class="s hint">Натисни на назву вправи, щоб відкрити її. Порядок можна змінювати.</p>
+  <div>${d.ex.map((_,i)=>card(d,i)).join('')}</div><label class="stack" for="note">Нотатка<textarea id="note" maxlength="600" placeholder="Як пройшло, що відчувалося">${esc(d.note)}</textarea></label>
+  ${d.edit?`<label for="wdate">Дата<input type="date" id="wdate" value="${iso(d.at)}" max="${iso(Date.now())}"></label>`:''}
+  <div class="stack" id="end">${ending(d)}</div><p class="s" id="status">${esc(status)}</p>`}
+const nowOf=d=>{const D=DAYS[d.day],any=d.ex.some(x=>x.sets.some(q=>q.ok)),w=D.warm.findIndex((_,i)=>!d.warm[i]);
+  if(!any&&w>=0)return{t:`Розминка ${w+1} з ${D.warm.length}`,s:D.warm[w],to:'wbox'};
+  const c=open_(d);let i=d.ex[c]?.sets.some(q=>!q.ok)?c:-1;if(i<0&&d.ex[c]){const k=mate(d.day,d.ex[c].k);if(k)i=d.ex.findIndex(q=>q.k===k&&q.sets.some(z=>!z.ok))}if(i<0)i=d.ex.findIndex(x=>x.sets.some(q=>!q.ok));if(i>=0){const m=turn(d,i);if(m>=0)i=m}if(i<0)return{t:'Усе зроблено',s:'Натисни «Завершити тренування»',to:'end'};
+  const x=d.ex[i],e=D.ex.find(q=>q.k===x.k),j=x.sets.findIndex(q=>!q.ok),z=x.sets[j],ty=e.v[x.v][1];
+  if(e.m&&!x.sets.some(q=>q.ok)&&!x.ru?.some(Boolean))return{t:'Розминочні підходи',s:nm(d,i),to:'ramp'+i,i};
+  return{t:`Підхід ${j+1} з ${x.sets.length}`,s:`${nm(d,i)}: ${ty==='x'?'':z.w==null?'підбери вагу, ':f(z.w)+' кг × '}${z.r}${ty==='x'||z.w==null?' '+plural(+z.r,'повтор','повтори','повторів'):''}`,to:`t${i}_${j}`,i}};
+const nowBar=d=>{if(d.edit)return '';const n=nowOf(d);return `<button class="now" id="now" data-a="now"><span class="s">Зараз</span><b>${n.t}</b><span>${esc(n.s)}</span></button>`};
+const reNow=()=>{const d=S.docs.draft,e=$('now');if(d&&e)e.outerHTML=nowBar(d)};
+// пари: підхід однієї вправи, хвилина відпочинку, підхід другої
+const cnt=x=>x.sets.filter(q=>q.ok).length,mate=(day,k)=>PAIRS[day].find(q=>q.includes(k))?.find(q=>q!==k),pairOf=(d,i)=>{const k=mate(d.day,d.ex[i].k);return k&&d.ex[i].sets.some(z=>!z.ok)?d.ex.findIndex(q=>q.k===k&&q.sets.some(z=>!z.ok)):-1};
+const turn=(d,i)=>{const m=pairOf(d,i);if(m<0)return-1;const a=cnt(d.ex[i]),b=cnt(d.ex[m]);return a>b||a===b&&a>0&&m<i?m:-1};
+const restOf=(d,i,t)=>{const k=mate(d.day,d.ex[i].k),n=k?d.ex.findIndex(q=>q.k===k&&q.sets.some(z=>!z.ok)):-1;return n>=0&&cnt(d.ex[i])<=cnt(d.ex[n])+1?Math.min(t,60):t};
+const nm=(d,i)=>DAYS[d.day].ex.find(q=>q.k===d.ex[i].k).v[d.ex[i].v][0];
+function line(d,i){const x=d.ex[i],k=x.sets.filter(q=>q.ok).length,ok=k===x.sets.length;return `<button class="line ${ok?'ok':''}" id="ex${i}" data-a="open" data-v="${i}" aria-expanded="false"><i>${ok?ic('ok'):''}</i><span>${nm(d,i)}</span><span>${ok?'готово':k?`${k} з ${x.sets.length}`:target2(null,x)}</span></button>`}
+const FREE={squat:'присідання без ваги × 8',bench:'віджимання від стіни або лави × 8',rdl:'нахили без ваги × 8',ohp:'підйоми рук угору без ваги × 8',hip:'місток без ваги × 10'};
+const CLS={b:'Вільна вага',d:'Вільна вага',c:'Тренажер',x:'Без ваги'};
+const altOf=(e,x,i)=>{const me=CLS[e.v[x.v][1]],seen=new Set([me]),L=e.v.map((v,n)=>[v,n]).filter(([v])=>!seen.has(CLS[v[1]])&&seen.add(CLS[v[1]]));return L.length?`<div class="alt"><p class="s">${me}. Можна замінити:</p>${L.map(([v,n])=>`<button data-a="swap" data-i="${i}" data-v="${n}"><span class="s">${CLS[v[1]]}</span>${v[0]}</button>`).join('')}</div>`:''};
+function rampOf(e,x,i){const ty=e.v[x.v][1],w=num(x.sets[0].w),st=STEP[ty];if(!e.m||x.sets.some(s=>s.ok))return '';
+  const L=[ty==='c'?'найлегша плитка × 10':FREE[e.k]||'той самий рух без ваги × 8'];
+  if(ty!=='x'){if(!w)L.push('1–2 підходи з вагою, легшою за робочу × 5');else[[.5,5],[.75,3]].map(([p,r])=>[Math.max(ty==='b'?20:st,Math.round(w*p/st)*st),r]).filter(([q],i,a)=>q<=w*.9&&(!i||q!==a[0][0])).forEach(([q,r])=>L.push(`${f(q)} кг × ${r}`))}
+  return `<b>Розминочні підходи</b>${L.map((t,j)=>`<label class="chk"><input type="checkbox" data-ru="${i}_${j}" ${x.ru?.[j]?'checked':''}><span>${fst(t)}</span></label>`).join('')}<p class="s">Легко, без утоми. ${L.length>1?'Між ними 30–60 с. ':''}У прогрес не входять.</p>`}
+const fst=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const chips=(i,k,L,on,nm='')=>`<div class="chips" role="group" aria-label="${nm}">${L.map(([v,t])=>`<button data-a="jr" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="${!!on(v)}">${t}</button>`).join('')}</div>`;
+const SIDE={same:'Однаково',l:'Ліва слабша',r:'Права слабша'};
+const PER1=x=>/^(bss|stepup|pallof|rot)$/.test(x.k)||PER[x.k+':'+x.v];
+function jour(d,x,i){const T=TECH[x.k+':'+x.v],F=x.felt||[],H=window.HOWTO?.[CK(x.k+':'+x.v)],tr=x.joint&&x.joint!=='ok',miss=F.length&&!F.some(q=>T.m.includes(q));
+  const one=!!PER1(x),L=lastJ(d,{k:x.k}),fill=[F.length,x.side].filter(Boolean).length;
+  return `${L||tr||x.joint==='ok'?`<div class="jour"><p class="s">${L?`Минулого разу турбувало: ${jn(L.j)}. Як суглоб сьогодні?`:'Суглоби'}</p>${chips(i,'joint',[['ok','Спокійно'],['some','Щось турбує']],v=>v==='ok'?x.joint==='ok':tr,'Суглоби')}
+  ${tr?`<p class="s">Де саме</p>${chips(i,'joint',Object.entries(JOINT).map(([k,t])=>[k,fst(t)]),v=>x.joint===v,'Де саме турбує')}<p class="hintb">Наступного разу застосунок не радитиме додавати вагу. Спробуй меншу вагу чи глибину або заміни вправу. Різкий біль, набряк або оніміння: зупинись і покажи лікарю чи фізіотерапевту.</p>`:''}</div>`:`<button class="quiet jb" data-a="jr" data-i="${i}" data-k="joint" data-v="some">Щось турбує в суглобі</button>`}
+  <details class="jd"><summary><span>Записати відчуття<span class="s"> ${fill?'записано':'за бажанням'}</span></span></summary><div class="jour"><p class="s">Де працювало найбільше</p>${chips(i,'felt',[...[...new Set([...T.m,...T.z])].map(q=>[q,fst(MUS[q])]),['no','Не відчула, де працює']],v=>F.includes(v),'Де працювало найбільше')}
+  ${miss?`<p class="hintb"><b>Мало б відчуватися:</b> ${H?H.feel.join(' '):T.m.map(q=>MUS[q]).join(', ')} Наступного разу зроби перший легкий підхід повільно й прислухайся.</p>`:''}
+  ${one||x.side?`<p class="s">Ліва і права сторони</p>${chips(i,'side',Object.entries(SIDE),v=>x.side===v,'Ліва і права сторони')}`:''}</div></details>`}
+const saidOf=e=>[FEEL[e.feel],e.felt?.length?(e.felt[0]==='no'?'не відчула, де працює':'відчула: '+e.felt.map(q=>MUS[q]).filter(Boolean).join(', ')):'',e.side&&e.side!=='same'&&SIDE[e.side]?SIDE[e.side].toLowerCase():'',e.joint&&e.joint!=='ok'?'турбувало: '+jn(e.joint):''].filter(Boolean);
+function card(d,i){
+  if(i!==open_(d))return line(d,i);
+  const x=d.ex[i],e=DAYS[d.day].ex.find(q=>q.k===x.k),ty=e.v[x.v][1],a=adv(d,e,x.v),any=x.sets.some(s=>s.ok),last=hist(d,x.k,x.v)[0];
+  const hero=!big&&!any&&!d.edit,ramp=`<div class="ramp" id="ramp${i}">${d.edit?'':rampOf(e,x,i)}</div>`;
+  const N=d.ex.filter(q=>q.k===x.k).length>1?x.sets.length:x.n,fin=x.sets.every(s=>s.ok),nx=fin?[...d.ex.keys()].map(q=>(i+q)%d.ex.length).find(q=>d.ex[q].sets.some(z=>!z.ok)):null,pr=d.edit?-1:pairOf(d,i),due=pr>=0&&turn(d,i)===pr;
+  return `<section class="ex" id="ex${i}"><div class="top"><div><h3>${e.v[x.v][0]}</h3>${x.sets.every(s=>s.ok)?`<span class="badge">${ic('ok')}Готово</span>`:''}<p class="goal"><b>${N} ${plural(N,'підхід','підходи','підходів')} по ${x.lo===x.hi?x.lo:x.lo+'–'+x.hi}${perOf(e,x.v)?' '+perOf(e,x.v):''}</b><span class="s">відпочинок ${pr>=0?'1:00, у парі':clock(e.t)}</span></p></div>${big||hero?'':demo(x.k+':'+x.v,1)}</div>${hero?demo(x.k+':'+x.v,2):''}
+  ${d.edit?'':`<p class="tip">${a.t}</p>`}${last?`<p class="s">${past(d,x.k,x.v)[0]?.dl?'Останнє звичайне тренування':'Минулого разу'}: ${sets(last)}${saidOf(last).length?'. '+fst(saidOf(last).join('; ')):''}</p>`:''}${ramp}
+  ${pr>=0&&!any?`<p class="s"><b>У парі з: ${nm(d,pr)}.</b> Підхід тут, хвилина відпочинку, підхід там. Зайнято або важко дихати: роби окремо, з відпочинком ${clock(e.t)}.</p>`:''}${e.alt&&!d.edit&&!any?'<p class="s">Чергуємо щотижня. Наступного разу: '+e.v[x.v===0?1:0][0]+'.</p>':''}${any||d.edit?'':altOf(e,x,i)}
+  <div class="sets"><div class="set head ${ty==='x'?'x':''}" aria-hidden="true"><span></span>${ty==='x'?'':'<span>Вага, кг</span>'}<span>Повтори</span><span>Готово</span></div>
+  ${x.sets.map((s,j)=>`<div class="set ${ty==='x'?'x':''} ${s.ok?'ok':''}"><b>${j+1}</b>${ty==='x'?'':`<input id="k${i}_${j}" data-i="${i}" data-j="${j}" data-f="w" inputmode="decimal" maxlength="6" placeholder="кг" aria-label="Вага, підхід ${j+1}, ${unitOf(x.k,x.v,ty)}" value="${s.w==null?'':esc(f(s.w))}">`}<div class="step"><button data-a="rep" data-i="${i}" data-j="${j}" data-v="-1" aria-label="Менше повторів, підхід ${j+1}">${ic('minus')}</button><input id="r${i}_${j}" data-i="${i}" data-j="${j}" data-f="r" inputmode="numeric" maxlength="3" aria-label="Повтори, підхід ${j+1}" value="${esc(s.r)}"><button data-a="rep" data-i="${i}" data-j="${j}" data-v="1" aria-label="Більше повторів, підхід ${j+1}">${ic('plus')}</button></div><button class="tick" id="t${i}_${j}" data-a="tick" data-i="${i}" data-j="${j}" aria-pressed="${!!s.ok}" aria-label="Підхід ${j+1} виконано">${ic('ok')}</button></div>${err&&err.i===i&&err.j===j?`<p class="err" role="alert">${err.t}</p>`:''}`).join('')}</div>
+  ${ty==='x'?'':`<p class="s">Вага: ${unitOf(x.k,x.v,ty)}.</p>`}
+  <div class="act"><button class="quiet" data-a="more" data-i="${i}" ${x.sets.length>9?'disabled':''}>${ic('plus')}Додати підхід</button>${x.sets.length>1&&!x.sets.at(-1).ok?`<button class="quiet" data-a="less" data-i="${i}">${ic('minus')}Прибрати</button>`:''}</div>
+  ${any?`<p class="s fq">Як було?</p><div class="feel" role="group" aria-label="Як було">${FEEL.map((t,n)=>`<button data-a="feel" data-i="${i}" data-v="${n}" aria-pressed="${x.feel===n}">${t}</button>`).join('')}</div>`:''}
+  ${nx!=null?`<button class="next" data-a="open" data-v="${nx}">Далі: ${nm(d,nx)}</button>`:pr>=0?`<button class="next" data-a="open" data-v="${pr}">${due?'Тепер':'Чергувати'}: ${nm(d,pr)}</button>`:''}
+  ${fin?jour(d,x,i):''}
+  ${big?demo(x.k+':'+x.v):''}
+  <details id="how${i}"><summary>Детальна техніка</summary>${howto(x.k+':'+x.v)}</details>
+  <details><summary>Усі варіанти й відео</summary><div class="stack"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.v[x.v][0].replace(/[«»]/g,'')+' техніка')}" target="_blank" rel="noopener">Знайти відео на YouTube</a>${e.v.length>1?`<select id="v${i}" data-swap="${i}" aria-label="Замінити вправу" ${fin?'disabled':''}>${e.v.map((v,n)=>`<option value="${n}" ${n===x.v?'selected':''}>${v[0]}</option>`).join('')}</select>${any&&!fin?'<p class="s">Якщо замінити зараз, записані підходи лишаться, а решту зробиш у новому варіанті.</p>':''}`:''}</div></details></section>`}
+function mob(){return `<p class="s">Натисни на назву, щоб побачити рух і детальну техніку. Кнопка із секундами запускає таймер.</p><div class="box">${MOB.map(([t,s,q],i)=>{const k=q||'mob:'+i,on=peek===k;return `${i===6?`</div><h2>Плечі й зап’ястя, раз на тиждень</h2><p class="s">Врівноважують лазіння. Потрібна легка гантель, 1–2 кг, або пляшка з водою. 45 секунд: відпочинок між підходами.</p><div class="box">`:''}<div class="mrow" ${i&&i!==6?'style="border-top:1px solid var(--line)"':''}><label class="chk"><input type="checkbox" id="m${i}" data-mob="${i}" aria-label="Зроблено: ${t}" ${mobDone[i]?'checked':''}></label><button class="pk" data-a="peek" data-v="${k}" aria-expanded="${on}">${t}</button>${s?`<button data-a="time" data-v="${s}">${s} с</button>`:''}</div>${on?`<div class="mfull">${demo(k)}<details><summary>Детальна техніка</summary>${howto(k)}</details></div>`:''}`}).join('')}</div>
+  <p class="err" id="merr" role="alert"></p><button class="go" data-a="add" data-v="mob" id="mgo">Записати мобільність</button><h2>Щоб суглобам було добре</h2><p>Працюй у найбільшій амплітуді, яку контролюєш без болю. Вагу опускай 2–3 секунди. Не підвищуй різко водночас ваги в залі й складність на болдерингу: пальці та лікті звикають повільніше за м’язи.</p><p>Набряк або біль, що тримається понад 1–2 тижні, покажи лікарю чи фізіотерапевту.</p>`}
+const nameOf=(day,k,v)=>DAYS[day].ex.find(e=>e.k===k)?.v[v]?.[0]||k;
+const lifts=()=>{const m=new Map;for(const s of gyms())for(const e of s.ex||[]){const x=DAYS[s.day].ex.find(q=>q.k===e.k);if(x?.v[e.v]&&x.v[e.v][1]!=='x')m.set(x.v[e.v][0],1)}return m};
+// підходи за 7 днів: основний м'яз 1, допоміжний 0,5; болдеринг додається приблизно
+const CLIMB={flex:2,lat:2,bic:1,abs:1},NM=k=>k==='rdel'?'задня частина плечей':k==='del'?'плечі спереду й збоку':MUS[k];
+function load7(){const o={},from=Date.now()-7*DAY;let n=0,c=0;for(const s of all()){if(s.at<from)continue;if(s.day==='mob')for(const q of new Set(s.rx||[])){const T=TECH[q];if(T){T.m.forEach(m=>{const k=m==='del'?'rdel':m;o[k]=(o[k]||0)+2});T.z.forEach(m=>{const k=m==='del'?'rdel':m;o[k]=(o[k]||0)+1})}}if(s.day==='boulder'){c++;for(const k in CLIMB)o[k]=(o[k]||0)+CLIMB[k]}
+    if(DAYS[s.day]){n++;for(const e of s.ex||[]){const T=TECH[e.k+':'+e.v];if(!T)continue;const put=(L,w)=>L.forEach(m=>{const k=m==='del'&&/^(row|rot)/.test(e.k)?'rdel':m;o[k]=(o[k]||0)+w*e.sets.length});put(T.m,1);put(T.z,.5)}}}return{o,n,c}}
+function bodyMap(){const{o,n,c}=load7();if(!n&&!c)return '';const L=Object.entries(o).sort((a,b)=>b[1]-a[1]),hi=L.filter(q=>q[1]>=4),lo=L.filter(q=>q[1]<4),no=['quad','glu','ham','calf','ere','abs','obl','lat','pec','trap','del','rdel','bic','tri','rc','glm'].filter(k=>!o[k]),nm=a=>a.map(([k])=>NM(k)).join(', ');
+  TECH.map={m:hi.map(q=>q[0]),z:lo.map(q=>q[0]),c:[],e:''};last3='';focus3='';start3();const F=pose(MOVE.map,1,TECH.map,false);
+  return `<h2>Що працювало за 7 днів</h2><div class="box mapb"><div class="demo big"><div class="scene" id="scene" style="aspect-ratio:240/304" tabindex="0" role="group" aria-label="3D-карта тіла. Повертай пальцем або стрілками"><svg id="demo" data-k="map" data-w="" data-m="0" viewBox="0 -8 240 304" aria-hidden="true"><path class="floor" d="M8 192H232"/><g id="fig">${F.map(([a,b])=>`<path class="${a}" d="${b}"/>`).join('')}</g><g id="pins"></g><g id="tags"></g></svg></div><div class="views vm" role="group" aria-label="Ракурс">${[['Спереду',1.35],['Збоку',0],['Ззаду',-1.35]].map(([t,v])=>`<button data-a="yaw" data-v="${v}">${t}</button>`).join('')}</div><p class="s" id="tip3">${tip3()}</p>
+  ${hi.length?`<p class="mz"><i class="dot"></i><span><b>Найбільше:</b> ${nm(hi)}</span></p>`:''}${lo.length?`<p class="mz"><i class="dot two"></i><span><b>Менше:</b> ${nm(lo)}</span></p>`:''}${no.length?`<p class="mz"><i class="dot non"></i><span><b>Ще не працювало:</b> ${no.map(NM).join(', ')}</span></p>`:''}</div>
+  <details><summary>Як це пораховано</summary><p class="s" style="padding-bottom:14px">Підхід дає 1 основному м’язу й 0,5 допоміжному. «Найбільше» означає 4 і більше за 7 днів. ${c?`Болдеринг (${c}) враховано приблизно: пальці, спина, біцепс, прес. `:''}Це обсяг роботи, а не втома чи відновлення: їх краще оцінить твоє самопочуття.</p><ul class="list">${L.map(([k,v])=>`<li><span>${fst(NM(k))}</span><span>${f(v)}</span></li>`).join('')}</ul></details></div>`}
+function sense(){const from=Date.now()-28*DAY,J={},S={},N={},Q={};let any=0;for(const s of gyms())if(s.at>=from)for(const e of s.ex||[]){const n=nameOf(s.day,e.k,e.v),put=(o,k)=>{(o[k]=o[k]||{n:0,e:new Set}).n++;o[k].e.add(n)};if(e.felt||e.side||e.joint)any++;if(e.joint&&e.joint!=='ok')put(J,e.joint);if(e.joint==='ok')Q.j=1;if(e.side)Q.s=1;if(e.felt?.length)Q.f=1;if(e.side==='l'||e.side==='r')put(S,e.side);if(e.felt?.[0]==='no')put(N,'no')}
+  if(!any)return '';const row=(t,q)=>`<li><span>${t}<br><span class="s" style="font-weight:400">${[...q.e].join(', ')}</span></span><span>${q.n} ${plural(q.n,'раз','рази','разів')}</span></li>`,R=[...Object.entries(J).map(([k,q])=>row('Турбувало: '+jn(k),q)),...Object.entries(S).map(([k,q])=>row(SIDE[k],q)),...Object.values(N).map(q=>row('Не відчула, де працює',q))];
+  return `<h2>Що каже тіло, 4 тижні</h2><div class="box">${R.length?`<ul class="list">${R.join('')}</ul>`:`<p style="padding:12px 0">У твоїх відповідях: ${[Q.j&&'суглоби спокійні',Q.s&&'сторони працюють однаково',Q.f&&'робота м’язів відчувається'].filter(Boolean).join(', ')}.</p>`}</div>${Object.values(J).some(q=>q.n>1)?'<p class="s">Той самий суглоб турбує не вперше: заміни вправу, а якщо не минає, покажи фізіотерапевту.</p>':''}${Object.keys(S).length?'<p class="s">Слабша сторона: починай підхід із неї, а сильнішою роби стільки ж повторів.</p>':''}`}
+const months=a=>{const o=new Map;for(const s of a){const k=fst(new Date(s.at).toLocaleDateString('uk-UA',{month:'long',year:'numeric'}).replace(' р.',''));o.has(k)||o.set(k,[]);o.get(k).push(s)}return[...o]};
+const rec1=s=>DAYS[s.day]?`<details><summary>${date(s.at)}: ${s.day}, ${DAYS[s.day].name}${s.dur?`, ${+s.dur} хв`:''}</summary><ul class="list">${(s.ex||[]).map(e=>`<li><span>${nameOf(s.day,e.k,e.v)}${saidOf(e).length?`<br><span class="s" style="font-weight:400">${fst(saidOf(e).join('; '))}</span>`:''}</span><span style="white-space:normal;text-align:right">${sets(e)}</span></li>`).join('')}</ul>${s.ready?`<p class="s" style="padding:10px 0 0">Перед початком: ${Object.entries(s.ready).map(([k,v])=>RDY[k]?.[v]).filter(Boolean).join(', ')}${s.load===2?'. Легше тренування':''}</p>`:''}${s.note?`<p style="padding:10px 0">${esc(s.note)}</p>`:''}<div class="row" style="padding:10px 0"><button data-a="edit" data-v="${esc(s.id)}">Змінити</button><button class="quiet" data-a="del" data-v="${esc(s.id)}">Видалити</button></div></details>`:`<details><summary>${date(s.at)}: ${s.day==='mob'?'Мобільність'+(s.done?`, ${+s.done} з ${MOB.length}`:''):'Болдеринг'}</summary><div class="rec"><input type="date" id="d${esc(s.id)}" data-date="${esc(s.id)}" value="${iso(s.at)}" max="${iso(Date.now())}" aria-label="Дата"><button class="quiet" data-a="del" data-v="${esc(s.id)}">Видалити</button></div></details>`;
+// ---- резервна копія: той самий текст переносить записи між Claude і телефоном
+const BK='zal.backup',bkAt=()=>{try{return +localStorage.getItem(BK)||0}catch{return 0}},bkDone=()=>{try{localStorage.setItem(BK,Date.now())}catch{}};
+const dump=()=>JSON.stringify({app:'zal',v:1,at:Date.now(),docs:Object.fromEntries(Object.entries(S.docs).filter(([k])=>k!=='draft'))});
+const backBox=()=>`<details class="box" id="bk"><summary>Резервна копія й перенесення</summary><div class="stack"><p class="s">${APP?`Записи є лише на цьому телефоні. Раз на місяць зберігай копію у «Файли» або надсилай собі. ${bkAt()?'Остання копія: '+date(bkAt())+'.':'Копії ще немає.'}`:'Щоб перенести записи в застосунок на телефоні, скопіюй їх тут і встав там.'}</p>
+  ${APP?'<button class="go" data-a="bkfile">Зберегти копію</button>':''}<button ${APP?'':'class="go"'} data-a="bkcopy">Скопіювати записи</button><textarea id="bkt" rows="3" aria-label="Текст резервної копії" placeholder="Сюди можна вставити скопійовані записи" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="err" id="bkerr" role="alert"></p><button data-a="bkin">Додати вставлені записи</button>${APP?'<label class="filebtn">Відкрити файл копії<input type="file" id="bkf" accept=".json,application/json,text/plain"></label>':''}</div></details>`;
+// перевіряє кожне поле, бо текст міг пошкодитися дорогою
+function restore(t){let x;try{x=JSON.parse(String(t).trim())}catch{return 'Це не схоже на копію записів. Скопіюй її ще раз повністю.'}
+  if(x?.app!=='zal'||!x.docs||typeof x.docs!=='object')return 'Це не схоже на копію записів. Скопіюй її ще раз повністю.';
+  const N=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b,B=v=>v===true;let n=0,bad=0,same=0;
+  for(const[id,d]of Object.entries(x.docs)){
+    if(id==='settings'){if(!S.docs.settings&&d&&typeof d==='object'){const o={};if(['start','full'].includes(d.mode))o.mode=d.mode;if(N(d.deloadAt,0,1e14))o.deloadAt=d.deloadAt;put('settings',o)}continue}
+    if(!/^s_\d{1,16}$/.test(id)||!d||!N(d.at,1e12,Date.now()+DAY)||!(DAYS[d.day]||d.day==='mob'||d.day==='boulder')){bad++;continue}
+    if(S.docs[id]&&(S.docs[id].u||0)>=(d.u||0)){same++;continue}
+    const o={day:d.day,at:d.at};if(B(d.start))o.start=true;if(B(d.mid))o.mid=true;if(B(d.deload))o.deload=true;if(N(d.load,1,2))o.load=d.load;if(N(d.done,0,9))o.done=d.done;if(Array.isArray(d.rx))o.rx=d.rx.filter(q=>q==='rot:1'||q==='wrist:0').slice(0,2);if(N(d.dur,0,1e4))o.dur=d.dur;if(typeof d.note==='string')o.note=d.note.slice(0,2000);
+    if(Array.isArray(d.warm))o.warm=d.warm.map(B);if(d.ready&&typeof d.ready==='object'){const r={};for(const k of['s','e','m','j'])if(/^[012]$/.test(d.ready[k]))r[k]=String(d.ready[k]);o.ready=r}
+    if(DAYS[d.day]){o.ex=(Array.isArray(d.ex)?d.ex:[]).filter(e=>e&&DAYS[d.day].ex.some(z=>z.k===e.k&&z.v[e.v])&&Array.isArray(e.sets)).map(e=>{const r={k:e.k,v:+e.v,lo:N(e.lo,1,100)?e.lo:1,hi:N(e.hi,1,100)?e.hi:100,n:N(e.n,1,20)?e.n:1,sets:e.sets.filter(q=>q&&N(q.r,1,100)&&(q.w==null||N(q.w,0,600))).map(q=>({w:q.w??null,r:q.r}))};if(N(e.feel,0,2))r.feel=e.feel;if(Array.isArray(e.felt))r.felt=e.felt.filter(m=>m==='no'||MUS[m]);if(SIDE[e.side])r.side=e.side;if(e.joint==='ok'||e.joint==='some'||JOINT[e.joint])r.joint=e.joint;return r});if(!o.ex.length){bad++;continue}}
+    put(id,o);n++}
+  return{n,bad,same}}
+const restored=t=>{const r=restore(t);if(typeof r==='string'){$('bkerr').textContent=r;return}render();toast(r.n?`Додано ${r.n} ${plural(r.n,'запис','записи','записів')}${r.bad?`, пропущено ${r.bad}`:''}`:r.same?'Ці записи вже є':'У копії немає записів')};
+function log(){
+  const L=lifts(),a=all();if(!lift||!L.has(lift))lift=[...L.keys()][0]||null;
+  return bodyMap()+sense()+(L.size?`<h2>Найбільша вага за тренування</h2><select id="lift" aria-label="Вправа">${[...L.keys()].map(n=>`<option ${n===lift?'selected':''}>${n}</option>`).join('')}</select><svg id="chart" role="img" aria-label="Графік ваги"></svg>`:`<div class="note"><b>Тут з’явиться графік ваг</b><span>Заверши перше тренування, і воно стане першою точкою.</span></div>`)+
+  (a.length?`<h2>Записи</h2>${months(a).map(([m,L],n)=>n?`<details class="box mon"><summary><span>${m}<span class="s"> ${L.length} ${plural(L.length,'запис','записи','записів')}</span></span></summary>${L.map(rec1).join('')}</details>`:`<div class="box">${L.map(rec1).join('')}</div>`).join('')}`:'')+backBox()+`<p class="s" id="status">${esc(status)}</p>`}
+function chart(){
+  const el=$('chart');if(!el||!lift)return;const p=gyms().reverse().flatMap(s=>(s.ex||[]).filter(e=>e.sets.length&&nameOf(s.day,e.k,e.v)===lift).map(e=>{const w=Math.max(...e.sets.map(q=>+q.w||0));return{t:s.at,w,r:Math.max(...e.sets.filter(q=>(+q.w||0)===w).map(q=>+q.r||0))}}));
+  if(!p.length)return;const W=el.clientWidth||340,H=210,mx=Math.max(...p.map(q=>q.w)),mn=Math.min(...p.map(q=>q.w)),pad=Math.max(2.5,(mx-mn)*.2),X=i=>p.length<2?W/2:58+i*(W-116)/(p.length-1),Y=w=>H-46-(w-mn+pad)/(mx-mn+2*pad)*(H-90);
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);const n=p.length-1;
+  el.innerHTML=`<line x1="16" x2="${W-16}" y1="${H-34}" y2="${H-34}" stroke="var(--line)"/><polyline points="${p.map((q,i)=>X(i)+','+Y(q.w)).join(' ')}" fill="none" stroke="var(--curve)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${p.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.w)}" r="${i===n?8:4}" fill="${i===n?'var(--hC)':'var(--curve)'}" stroke="var(--ink)" stroke-width="${i===n?2:0}"/>`).join('')}${[...new Set([0,n])].map(i=>`<text x="${X(i)}" y="${n&&(i?p[n-1].w>p[n].w:p[1].w>p[0].w)?Y(p[i].w)+28:Y(p[i].w)-16}" text-anchor="middle" font-weight="800" font-size="18" fill="var(--ink)">${f(p[i].w)} кг × ${p[i].r}</text><text x="${i&&n?W-16:n?16:W/2}" y="${H-12}" text-anchor="${i&&n?'end':n?'start':'middle'}" font-size="14" fill="var(--soft)">${date(p[i].t)}</text>`).join('')}`}
+
+/* ---------- таймер ---------- */
+let total=1,end=0,tick=0,rung=false,ac=null;const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function timer(s){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}total=s;end=Date.now()+s*1000;keep();rung=false;if($('timer').hidden)spring($('timer'),[{transform:'translateY(24px)'},{transform:'none'}]);clearInterval(tick);tick=setInterval(draw,250);draw()}
+function draw(){const l=Math.ceil((end-Date.now())/1000),b=$('timer');b.hidden=false;b.classList.toggle('end',l<=0);$('bar').style.transform=`scaleX(${Math.max(0,Math.min(1,l/total))})`;$('left').textContent=l>0?clock(l):'Час!';
+  if(l<=0&&!rung){rung=true;beep();clearInterval(tick)}}
+function beep(){try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.18;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.14)})}catch{}try{navigator.vibrate?.([200,100,200])}catch{}}
+const keep=()=>{try{localStorage.setItem('zal.timer',JSON.stringify({end,total}))}catch{}};
+const stop=()=>{end=0;keep();clearInterval(tick);$('timer').hidden=true};
+let tt=0;function toast(t,undo,lab='Повернути'){const e=$('toast');e.innerHTML=`<span>${t}</span>${undo?`<button id="undo">${lab}</button>`:''}`;e.hidden=false;if(undo)$('undo').onclick=()=>{undo();e.hidden=true;render()};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
+
+/* ---------- дії ---------- */
+const copy=()=>JSON.parse(JSON.stringify(S.docs.draft));
+const swapCard=(d,i,focus)=>{const o=$('ex'+i),op=new Set([...o.querySelectorAll('details')].filter(e=>e.open).map(e=>e.firstElementChild.textContent.slice(0,16))),y0=o.querySelector('.sets')?.getBoundingClientRect().top;o.outerHTML=card(d,i);const y1=$('ex'+i).querySelector('.sets')?.getBoundingClientRect().top;if(y0!=null&&y1!=null&&Math.abs(y1-y0)>2)scrollBy(0,y1-y0);$('ex'+i).querySelectorAll('details').forEach(e=>{e.open=op.has(e.firstElementChild.textContent.slice(0,16))});refresh(d);if(focus)$(focus)?.focus({preventScroll:true});reNow()};
+// захист від випадкового подвійного натискання
+let lock=0,tapAt=0,tapId='';let lockOf='';const hold_=(a='')=>{lock=Date.now()+700;lockOf=a};
+const okSet=(ty,s)=>{const w=num(s.w),r=num(s.r);return(ty==='x'||w>0&&w<=600)&&r>=1&&r<=100};
+const recard=()=>{const d=S.docs.draft,i=open_(d);swapCard(d,i);$('scene')?.focus({preventScroll:true})};
+// наступний підхід не має ховатися під таймером чи меню
+document.addEventListener('change',e=>{if(e.target.id!=='bkf')return;e.stopImmediatePropagation();const f=e.target.files[0];if(f)f.text().then(restored)},true);
+document.addEventListener('toggle',e=>{if(e.target.id!=='wbox')return;wopen=e.target.open;if(!wopen&&wpk){wpk=null;const d=S.docs.draft;if(d){const w=$('wbox');w.outerHTML=warmBox(d);const i=open_(d);if($('ex'+i))swapCard(d,i)}}},true);
+const showNext=i=>{const D_=S.docs.draft,n=(D_&&!D_.edit&&turn(D_,i)>=0?$('ex'+i).querySelector('.next'):null)||[...document.querySelectorAll(`#ex${i} .set:not(.head):not(.ok)`)][0]||$('ex'+i).querySelector('.next')||$('ex'+i).querySelector('.feel');if(!n)return;const t=$('timer'),lim=(t.hidden?document.querySelector('nav').getBoundingClientRect().top:innerHeight-parseFloat(getComputedStyle(t).bottom)-t.offsetHeight)-10,r=n.getBoundingClientRect();if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:calm()?'auto':'smooth'});else if(r.top<8)scrollBy({top:r.top-60,behavior:calm()?'auto':'smooth'})};
+const toView=(e,b='start')=>e?.scrollIntoView({block:b,behavior:'auto'});
+function swap_(i,v){const d=copy(),x=DAYS[d.day].ex.find(z=>z.k===d.ex[i].k),o=d.ex[i],done=o.sets.filter(z=>z.ok),nw=fresh(d.day,x,v,d);wrong=false;focus3='';
+  if(!done.length){d.ex[i]=nw;put('draft',d);swapCard(d,i,'h'+i);toast('Замінено: '+x.v[v][0],()=>swap_(i,o.v))}
+  else{nw.sets=nw.sets.slice(0,Math.max(1,o.sets.length-done.length));o.sets=done;d.ex.splice(i+1,0,nw);put('draft',d);cur=i+1;render();$('ex'+cur).scrollIntoView({block:'start'});toast('Записані підходи збережено')}}
+const act={
+  swap(v,b){swap_(+b.dataset.i,+v)},
+  now(){const n=nowOf(S.docs.draft);if(n.i!=null&&n.i!==open_(S.docs.draft)){act.open(n.i);return}const e=$(n.to);e?.scrollIntoView({block:n.to==='wbox'?'start':'center',behavior:calm()?'auto':'smooth'})},
+  async bkcopy(){const t=dump(),e=$('bkt');try{await navigator.clipboard.writeText(t);bkDone();toast('Скопійовано')}catch{e.value=t;e.focus();e.select();e.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok)bkDone();$('bkerr').textContent=ok?'':'Виділи весь текст у полі й скопіюй його.';if(ok){e.value='';toast('Скопійовано')}}},
+  bkin(){const t=$('bkt').value;if(!t.trim()){$('bkerr').textContent='Спершу встав скопійовані записи в поле.';return}restored(t)},
+  async bkfile(){const n='zal-'+iso(Date.now())+'.json',t=dump();try{const F=new File([t],n,{type:'application/json'});if(navigator.canShare?.({files:[F]})){await navigator.share({files:[F]});bkDone();return toast('Копію збережено')}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);bkDone();toast('Копію збережено')},
+  wpeek(v){wrong=false;focus3='';big=false;wpk=wpk===v?null:v;wopen=true;render();const b=document.querySelector(`[data-a=wpeek][data-v="${v}"]`);b?.focus({preventScroll:true});toView(b,wpk?'start':'center')},
+  ask(v){chk={day:v,a:{}};view='gym'===view?'gym':view;render();scrollTo(0,0)},
+  ans(v,b){const k=b.dataset.k;if(chk.a[k]===v)delete chk.a[k];else chk.a[k]=v;const y=scrollY;render();scrollTo(0,y);if(ASK.every(([k])=>chk.a[k]!=null))document.querySelector('.go[data-a=start]')?.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'});document.querySelector(`[data-a=ans][data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})},
+  unchk(){chk=null;render();scrollTo(0,0)},
+  jr(v,b){const i=+b.dataset.i,k=b.dataset.k,d=copy(),x=d.ex[i];if(k==='felt'){let a=x.felt||[];a=a.includes(v)?a.filter(q=>q!==v):v==='no'?['no']:[...a.filter(q=>q!=='no'),v];x.felt=a}else if(x[k]===v||k==='joint'&&v==='some'&&x[k]&&x[k]!=='ok')delete x[k];else x[k]=v;put('draft',d);swapCard(d,i);document.querySelector(`#ex${i} [data-a=jr][data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})},
+  jump(v,b){toView(b.closest('.how').querySelector(`[data-p=${v}]`))},
+  retry3(){if(B3?.retry){B3.retry();start3();$('tip3').innerHTML=tip3()}},
+  view(v){chk=null;wpk=null;wopen=false;if(v==='plan')pick=null;view=v;peek=null;err=null;render();scrollTo(0,0)},pick(v){pick=v;peek=null;render()},
+  open(v){if(wpk){wpk=null;const w=$('wbox');if(w)w.outerHTML=warmBox(S.docs.draft)}big=false;wrong=false;focus3='';const d=S.docs.draft;if(!d)return;const o=open_(d);cur=+v;err=null;if(o!==cur)$('ex'+o).outerHTML=line(d,o);$('ex'+cur).outerHTML=card(d,cur);route(d);const e=$('ex'+cur);e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})},
+  start(v,b,at){wpk=null;wopen=!at;const R=chk;chk=null;const load=R&&b?.dataset?.load?+b.dataset.load:0;const D=S.docs.draft;if(D&&(at||D.edit||D.ex.some(x=>x.sets.some(q=>q.ok))))return toast('Спершу заверши поточне тренування');view='gym';pick=null;cur=null;ask=null;hold_('start');const d={id:'s_'+Date.now(),day:v,at:at||Date.now(),...(at?{edit:true,add:true}:{}),start:starter()&&!deload(),...(midway()&&!deload()?{mid:true}:{}),deload:deload(),...(load?{load}:{}),...(R&&Object.keys(R.a).length&&!at?{ready:R.a}:{}),warm:DAYS[v].warm.map(()=>false),note:''};d.ex=LIST(v).map(e=>fresh(v,e,lastV(v,e),d));put('draft',d);render();scrollTo(0,0)},
+  back(){const v=$('bkind').value,at=onDate($('bdate').value,new Date().setHours(12,0,0,0));if(!at){$('berr').textContent='Обери сьогоднішню або минулу дату.';return}if(DAYS[v])return act.start(v,null,at);act.add(v,null,at)},
+  form(v){wrong=!!v;if(v)focus3='';if(view==='gym'&&S.docs.draft){recard();document.querySelector('.two2 [aria-pressed=true]')?.focus({preventScroll:true})}else{const y=scrollY;render();scrollTo(0,y);document.querySelector('.two2 [aria-pressed=true]')?.focus({preventScroll:true})}},
+  grow(){big=true;wrong=false;focus3='';recard();toView($('scene'))},shrink(){if(wpk&&view==='gym')return act.wpeek(wpk);if(view==='gym'&&S.docs.draft){big=false;recard();toView($('ex'+open_(S.docs.draft)))}else{const k=peek;peek=null;render();toView(document.querySelector(`[data-a=peek][data-v="${k}"]`),'center')}},
+  peek(v){wrong=false;focus3='';peek=peek===v?null:v;render();const b=document.querySelector(`[data-a=peek][data-v="${v}"]`);b?.focus({preventScroll:true});toView(b,peek?'start':'center')},
+  zoom(v){const k=$('demo')?.dataset.k;if(v==='m')face3=true;else if(focus3==='m'&&B3?.ready){yaw=B3.yaw(k);yawK=k}focus3=v;document.querySelectorAll('[data-a=zoom]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
+  yaw(v){yaw=+v;yawK=$('demo').dataset.k},
+  play(){if(playing)clk0=performance.now();playing=!playing;$('play').textContent=playing?'Пауза':'Відтворити'},
+  unask(){asking(null)},
+  add(v,b,at){hold_('add');const n=Object.values(mobDone).filter(Boolean).length;
+    if(v==='mob'&&!at&&!n&&b?.dataset.sure!=='1'){$('merr').textContent='Жодної вправи не позначено. Познач зроблені або запиши без позначок.';b.dataset.sure='1';b.textContent='Записати без позначок';return}
+    const same=v==='boulder'&&all().some(s=>s.day==='boulder'&&iso(s.at)===iso(at||Date.now()));
+    if(same&&b!=='more')return toast('Болдеринг за цей день уже записано',()=>setTimeout(()=>act.add(v,'more',at)),'Додати ще');
+    const id='s_'+Date.now();put(id,{day:v,at:at||Date.now(),...(v==='mob'&&!at&&n?{done:n,rx:MOB.flatMap(([,,q],i)=>q&&mobDone[i]?[q]:[])}:{})});if(v==='mob'&&!at){mobDone={};mobSave();view='gym'}render();toast(v==='mob'?'Мобільність записано':'Болдеринг записано',()=>del(id))},
+  mode(){put('settings',{...cfg(),mode:starter()?'full':'start'});render()},
+  deload(){put('settings',{...cfg(),prev:cfg().deloadAt||0,deloadAt:Date.now()});render()},
+  undeload(){put('settings',{...cfg(),deloadAt:Date.now()-7*DAY});render()},
+  rep(v,b){const {i,j}=b.dataset,d=copy(),s=d.ex[i].sets[j];s.r=Math.min(100,Math.max(1,(num(s.r)||0)+ +v));put('draft',d);$(`r${i}_${j}`).value=s.r},
+  tick(_,b){const i=+b.dataset.i,j=+b.dataset.j,d=copy(),x=d.ex[i],s=x.sets[j],e=DAYS[d.day].ex.find(q=>q.k===x.k),ty=e.v[x.v][1];if(Date.now()-tapAt<350&&tapId===b.id)return;tapAt=Date.now();tapId=b.id;err=null;delete s.back;
+    if(!s.ok){const w=num(s.w),r=num(s.r);
+      if(ty!=='x'&&!(w>0&&w<=600)){const raw=($(`k${i}_${j}`)?.value||'').trim();err={i,j,t:raw?'Вага має бути від 0,5 до 600 кг.':'Впиши вагу для цього підходу.'};swapCard(d,i,`k${i}_${j}`);$('ex'+i).querySelector('.err')?.scrollIntoView({block:'center'});return}
+      if(!(r>=1&&r<=100)){err={i,j,t:'Впиши повтори, від 1 до 100.'};swapCard(d,i,`r${i}_${j}`);$('ex'+i).querySelector('.err')?.scrollIntoView({block:'center'});return}
+      s.w=ty==='x'?null:w;s.r=Math.round(r);s.ok=true;if(!d.edit&&!d.ex.every(q=>q.sets.every(z=>z.ok)))timer(restOf(d,i,e.t))}else s.ok=false;
+    put('draft',d);swapCard(d,i,`t${i}_${j}`);if(s.ok){pop($(`t${i}_${j}`).firstElementChild);dust($(`t${i}_${j}`));pop($('h'+i));showNext(i)}},
+  more(_,b){const i=+b.dataset.i,d=copy(),q=d.ex[i].sets,l=q.at(-1);if(q.length>9)return;q.push({w:l.w,r:l.r,ok:false});put('draft',d);swapCard(d,i,`t${i}_${q.length-1}`)},
+  less(_,b){const i=+b.dataset.i,d=copy(),q=d.ex[i].sets;if(q.length<2||q.at(-1).ok)return;q.pop();put('draft',d);swapCard(d,i)},
+  feel(v,b){const i=+b.dataset.i,d=copy(),x=d.ex[i];if(x.feel===+v)delete x.feel;else x.feel=+v;put('draft',d);swapCard(d,i);document.querySelector(`#ex${i} [data-a=feel][data-v="${v}"]`)?.focus({preventScroll:true})},
+  finish(yes){const d=copy(),ex=d.ex.map(x=>({k:x.k,v:x.v,lo:x.lo,hi:x.hi,n:x.n,...extra(x),sets:x.sets.filter(s=>s.ok).map(s=>({w:num(s.w),r:num(s.r)||1}))})).filter(x=>x.sets.length);
+    if(!ex.length){$('ferr').textContent='Познач хоча б один виконаний підхід.';return}
+    hold_();if(yes!=='yes'&&(!d.edit||d.add)&&d.ex.some(x=>x.sets.some(q=>!q.ok)))return asking('finish');ask=null;
+    const m=Math.round((Date.now()-d.at)/6e4);put(d.id,{day:d.day,at:d.edit?d.at:Date.now(),dur:d.edit?d.dur||0:m>4&&m<200?m:0,deload:!!d.deload,start:!!d.start,...(d.mid?{mid:true}:{}),...(d.load?{load:d.load}:{}),...(d.ready?{ready:d.ready}:{}),note:String(d.note||'').trim(),ex});
+    del('draft');stop();pick=null;view=d.edit?'log':'gym';render();scrollTo(0,0);toast(d.edit&&!d.add?'Зміни збережено':'Тренування записано')},
+  cancel(yes){const d=S.docs.draft;hold_();if(yes!=='yes'&&(!d.edit||d.add)&&d.ex.some(x=>x.sets.some(q=>q.ok)))return asking('cancel');ask=null;del('draft');stop();if(d.edit&&!d.add)view='log';render();scrollTo(0,0);toast(d.add?'Запис не додано':d.edit?'Запис не змінено':'Тренування скасовано',()=>{put('draft',d);view='gym'})},
+  edit(id){if(S.docs.draft)return toast('Спершу заверши поточне тренування');cur=0;ask=null;hold_();const s=S.docs[id];if(!s)return;const d={id,day:s.day,at:s.at,dur:s.dur||0,edit:true,start:!!s.start,...(s.mid?{mid:true}:{}),deload:!!s.deload,...(s.load?{load:s.load}:{}),...(s.ready?{ready:s.ready}:{}),note:s.note||'',warm:[]};
+    d.ex=DAYS[s.day].ex.flatMap(e=>{const all=(s.ex||[]).filter(q=>q.k===e.k&&q.sets.length);if(!all.length)return e.off?[]:[fresh(s.day,e,0,d)];return all.map(o=>({k:o.k,v:o.v,lo:o.lo,hi:o.hi,n:o.n,...extra(o),sets:Array.from({length:Math.max(o.n,o.sets.length)},(_,i)=>o.sets[i]?{...o.sets[i],ok:true}:{w:o.sets[0].w,r:o.lo,ok:false})}))});put('draft',d);view='gym';render();scrollTo(0,0)},
+  del(id){hold_();const b=S.docs[id];del(id);render();toast('Запис видалено',()=>put(id,b))},
+  time(v){const r=S.docs.draft&&end>Date.now();timer(+v);if(r)toast('Таймер відпочинку замінено на цей')},plus(){end=Math.max(end,Date.now())+3e4;total+=30;rung=false;keep();clearInterval(tick);tick=setInterval(draw,250);draw()},skip(){stop()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&(Date.now()>lock||lockOf&&lockOf!==b.dataset.a||/^(rep|plus|skip)$/.test(b.dataset.a)))act[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('input',e=>{const t=e.target,q=t.dataset;
+  if(q.f){const d=copy(),x=d.ex[q.i],s=x.sets[q.j],n=num(t.value);if(q.f==='w'){for(let j=+q.j+1;j<x.sets.length;j++)if(!x.sets[j].ok&&(x.sets[j].w===s.w)){x.sets[j].w=n;$(`k${q.i}_${j}`).value=n==null?'':f(n)}s.w=n}else s.r=n==null?'':n;
+    // недійсне поле знімає позначку, виправлене повертає її
+    const e=DAYS[d.day].ex.find(z=>z.k===x.k),v=okSet(e.v[x.v][1],s);if(s.ok&&!v){s.ok=false;s.back=true}else if(s.back&&v){s.ok=true;delete s.back}
+    const k=$(`t${q.i}_${q.j}`);k.setAttribute('aria-pressed',!!s.ok);k.closest('.set').classList.toggle('ok',!!s.ok);$('ramp'+q.i).innerHTML=d.edit?'':rampOf(e,x,q.i);put('draft',d);refresh(d);reNow()}
+  else if(t.id==='note'){const d=copy();d.note=t.value;put('draft',d)}});
+document.addEventListener('change',e=>{const t=e.target,q=t.dataset;
+  if(q.warm){const d=copy();d.warm[q.warm]=t.checked;put('draft',d);$('wcount').textContent=wcount(d);reNow();if(d.warm.length>=DAYS[d.day].warm.length&&d.warm.every(Boolean)&&!d.edit){wopen=false;wpk=null;render();toView($('ex'+open_(d)));toast('Розминку зроблено')}}
+  else if(q.ru){const[i,j]=q.ru.split('_'),d=copy(),x=d.ex[i];x.ru=x.ru||[];x.ru[j]=t.checked;put('draft',d);reNow()}
+  else if(q.mob){mobDone[q.mob]=t.checked;mobSave();$('merr').textContent='';const b=$('mgo');delete b.dataset.sure;b.textContent='Записати мобільність'}
+  else if(q.swap)swap_(+q.swap,+t.value);
+  else if(t.id==='wdate'){const d=copy(),at=onDate(t.value,d.at);if(at){d.at=at;put('draft',d);refresh(d);$('sub').textContent=(d.add?'Новий запис за ':'Зміна запису за ')+date(at)}else t.value=iso(d.at)}
+  else if(q.date){const b=S.docs[q.date],at=b&&onDate(t.value,b.at);if(at){put(q.date,{...b,at});t.blur();render();toast('Дату змінено')}else if(b)t.value=iso(b.at)}
+  else if(t.id==='lift'){lift=t.value;chart()}});
+// обертання: горизонтальний рух пальця чи миші, стрілки з клавіатури
+let dragX=null;document.addEventListener('pointerdown',e=>{if(e.target.closest('.big .scene')){dragX=e.clientX}});
+document.addEventListener('pointermove',e=>{if(dragX==null||yaw==null)return;yaw-=(e.clientX-dragX)*.011;dragX=e.clientX});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>dragX=null);
+document.addEventListener('keydown',e=>{if(e.target.id==='scene'&&/^Arrow(Left|Right)$/.test(e.key)&&yaw!=null){e.preventDefault();yaw+=e.key==='ArrowLeft'?.2:-.2}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(stale&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render()},300));
+addEventListener('resize',()=>{if(view==='log')chart()});
+const boot=s=>{if(s&&s.view){view=s.view;pick=s.pick||null;mobDone=s.mobDone||{};cur=s.cur??null;total=s.total||150;}let q=null;try{q=JSON.parse(localStorage.getItem('zal.timer'))}catch{}q=s?.end>Date.now()?s:q;if(q?.end>Date.now()){end=q.end;total=q.total||150;tick=setInterval(draw,250)}if(!Object.keys(mobDone).length)mobDone=mobLoad();{const d=S.docs.draft;if(d&&!d.edit&&d.warm&&!d.warm.every(Boolean)&&!d.ex.some(x=>x.sets.some(q=>q.ok)))wopen=true}render();connect();try{new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))}catch{}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,pick,mobDone,end,total,cur}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
