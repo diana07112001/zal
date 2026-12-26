@@ -1,5 +1,5 @@
 // усе потрібне лежить на телефоні; нова версія ставиться у фоні й вмикається з наступного відкриття
-const V='zal-6c2f0603f5',CORE=['./','body3d.js','technique.js','body.json','pwa.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+const V='zal-aa6b83965d',CORE=['./','body3d.js','technique.js','body.json','pwa.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 const CSS='https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap';
 // Safari не приймає відповідь із позначкою переспрямування, тому зберігаємо чисту копію
 const plain=async r=>r.redirected?new Response(await r.blob(),{status:200,headers:{'Content-Type':r.headers.get('Content-Type')||'text/html; charset=utf-8'}}):r;

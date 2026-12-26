@@ -1,6 +1,12 @@
 // офлайн-робота, постійне сховище, екран не гасне під час відпочинку, підказка встановлення
 (()=>{
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+  // нова версія вмикається сама: одразу після відкриття або коли згорнеш застосунок, але не посеред тренування
+  const SW=navigator.serviceWorker;if(SW){const had=!!SW.controller,t0=Date.now();let fresh=false,reg=null,seen=t0;
+    const busy=()=>{try{return !!JSON.parse(localStorage.getItem('zal.v1')||'{}').docs?.draft}catch{return true}};
+    const go=()=>{if(fresh&&!busy()){fresh=false;location.reload()}};
+    addEventListener('load',()=>SW.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r}).catch(()=>{}));
+    SW.addEventListener('controllerchange',()=>{if(!had)return;fresh=true;if(document.hidden||Date.now()-seen<15000)go()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)go();else{seen=Date.now();reg?.update().catch(()=>{})}})}
   const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   if(app)navigator.storage?.persist?.().catch(()=>{});
   const T=document.getElementById('timer');let lock=null,ask=false;
